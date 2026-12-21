@@ -1,0 +1,78 @@
+import FileUpload from "express-fileupload";
+import type { Request, Response, NextFunction } from "express";
+import ValidatorUtil from "../utils/ValidatorUtil.ts";
+import AppError from "../commons/AppError.ts";
+import Bindable from "../commons/Bindable.ts";
+
+import AccountService from "../services/AccountService.ts";
+import type { AccountRole } from "../models/Account.ts";
+
+export default class AuthorizationMiddleware extends Bindable {
+    private accountService: AccountService;
+
+    constructor(accountService: AccountService) {
+        super();
+        this.accountService = accountService;
+    }
+
+    private async accessAs(roleNames: AccountRole[], request: Request, response: Response, next: NextFunction): Promise<void> {
+        const accountId = request.session.accountId;
+
+        if (accountId == null)
+            throw new AppError(403, "FORBIDDEN");
+
+        const accountRole = await this.accountService.getRole(accountId);
+        
+        if (roleNames.includes(accountRole) === false)
+            throw new AppError(403, "FORBIDDEN");
+        
+        return next();
+    }
+
+    private async viewAs(roleNames: AccountRole[], request: Request, response: Response, next: NextFunction): Promise<void> {
+        const accountId = request.session.accountId;
+
+        if (accountId == null)
+            return response.redirect("/signout");
+        
+        
+        const accountRole = await this.accountService.getRole(accountId);
+
+        if (roleNames.includes(accountRole) === false)
+            return response.redirect("/signout");
+        
+        return next();
+    }
+    
+    public async accessAsAdmin(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.accessAs(["admin"], request, response, next);
+    }
+
+    public async viewAsAdmin(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.viewAs(["admin"], request, response, next);
+    }
+
+    public async accessAsAdminOrOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.accessAs(["admin", "owner"], request, response, next);
+    }
+
+    public async viewAsAdminOrOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.viewAs(["admin", "owner"], request, response, next);
+    }
+
+    public async accessAsOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.accessAs(["owner"], request, response, next);
+    }
+
+    public async viewAsOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.viewAs(["owner"], request, response, next);
+    }
+
+    public async accessAsMember(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.accessAs(["member"], request, response, next);
+    }
+
+    public async viewAsMember(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.viewAs(["member"], request, response, next);
+    }
+}

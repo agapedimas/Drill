@@ -1,0 +1,69 @@
+<% 
+    data.page.title = language('authentication.signin.title');
+    data.page.name = language('authentication.signin.title');
+    data.page.description = null;
+    data.page.keywords = null;
+    data.page.thumbnail = null;
+%>
+
+<div class="panel" theme="light" accent="red">
+    <img src="<%= app.path.logo_wordmark %>" ad-goto="/"/>
+    <div class="title"><%= language('authentication.signin.title') %></div>
+    <div class="subtitle"><%= language('authentication.signin.description') %></div>
+    <div class="inputs">
+        <input type="email" id="emailInput" ad-text="<%= language('account.email.title') %>"/>
+        <input type="password" id="passwordInput" ad-text="<%= language('account.password.title') %>"/>
+    </div>
+    <div class="actions">
+        <span class="error hidden" id="generalError"></span>
+        <button class="accent" id="signInButton" disabled>
+            <div class="progressring"></div>
+            <span><%= language('authentication.signin.title') %></span>
+        </button>
+        <div class="suggestion">
+            <%= language('authentication.signup.offer') %>
+            <a class="link" ad-goto="/signup"><%= language('authentication.signup.title') %></a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const signInForm = new Form([
+            new Field(emailInput),
+            new Field(passwordInput)
+        ], signInButton);
+
+    signInButton.onaction = function() {
+        return new Promise(async function(resolve) {
+            generalError.classList.add("hidden");
+
+            const formData = new FormData();
+            formData.set("email", emailInput.value);
+            formData.set("password", passwordInput.value);
+
+            try {
+                const response = await fetch("/api/signin", {
+                    method: "post",
+                    body: formData
+                });
+
+                const responseBody = await response.json();
+                
+                if (response.ok) {
+                    location.replace(responseBody.data.url);
+                    resolve(true);
+                }
+                else {
+                    generalError.innerText = responseBody.message || "<%= language('authentication.errors.something_went_wrong') %>";
+                    generalError.classList.remove("hidden");
+                    resolve(false);
+                }
+            }
+            catch(error) {
+                generalError.innerText = "<%= language('authentication.errors.something_went_wrong') %>";
+                generalError.classList.remove("hidden");
+                resolve(false);
+            }
+        });
+    }
+</script>

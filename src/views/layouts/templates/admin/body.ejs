@@ -1,0 +1,16 @@
+<header class="titlebar">
+	<img class="icon" src="<%= app.path.logo_monochrome %>"/>
+	<span class="name"><%= app.nameForAdmin %></span>
+</header>
+
+<div class="root">
+	<nav class="sidebar">
+        <%- include("./navigation") %>
+	</nav>
+	<script src="/js/admin.js"></script>
+	<section class="main">
+		<div class="activity">
+            <%- body %>
+		</div>
+	</section>
+</div>

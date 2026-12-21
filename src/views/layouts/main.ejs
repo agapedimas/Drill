@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+        <link rel="stylesheet" type="text/css" href="<%= app.host.assets %>/ui/v3/style.css" />
+
+        <%- include("./templates/" + pageType + "/head") %>
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="<%= app.host.assets %>/ui/v3/head.js"></script>
+        <script src="<%= app.host.assets %>/ui/v3/components.js"></script>
+        <script src="<%= app.host.assets %>/ui/v3/style.js"></script>
+        <script src="<%= app.host.assets %>/ui/v3/events.js"></script> 
+        <script src="/js/utils/context-menu.js"></script> 
+        <script src="/js/utils/alert.js"></script> 
+        <script src="/js/utils/notification.js"></script> 
+    </head>
+    <body>
+        <script src="/js/utils/popover-forms.js"></script>
+        <script src="/js/utils/binding.js"></script>
+        <script src="/js/utils/formatter.js"></script>
+        <%- include("./templates/" + pageType + "/body") %>
+    </body>
+</html>

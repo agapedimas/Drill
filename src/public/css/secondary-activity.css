@@ -1,0 +1,17 @@
+.root .main {
+    grid-auto-flow: column;
+    grid-auto-columns: auto 0;
+}
+
+@media screen and (width >= 1140px) {
+    .root .main {
+        grid-auto-columns: 400px auto;
+    }
+    .root .main > #mainActivity > section {
+        background: var(--gray-7);
+        box-shadow: inset -10px 0 5px -10px var(--border-sidebar);
+    }
+    .root .main > #secondaryActivity section:first-child .header > .buttons > .back {
+        visibility: hidden;
+    }
+}

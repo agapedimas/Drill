@@ -1,0 +1,28 @@
+<script src="/js/utils/forms.js"></script>
+<script src="/js/utils/input-validator.js"></script>
+
+<section class="root">
+	<%- body %>
+</section>
+
+<script>
+	const INPUT_VALIDATOR_ERRORS = {
+		email: {
+			"INVALID": "<%= language('account.email.errors.INVALID') %>",
+			"TOO_LONG": "<%= language('account.email.errors.TOO_LONG') %>"
+		},
+		fullname: {
+			"INVALID": "<%= language('account.fullname.errors.INVALID') %>",
+			"TOO_LONG": "<%= language('account.fullname.errors.TOO_LONG') %>",
+			"TOO_SHORT": "<%= language('account.fullname.errors.TOO_SHORT') %>"
+		},
+		password: {
+			"INVALID": "<%= language('account.password.errors.INVALID') %>",
+			"TOO_LONG": "<%= language('account.password.errors.TOO_LONG') %>",
+			"TOO_SHORT": "<%= language('account.password.errors.TOO_SHORT') %>"
+		},
+		passwordconfirm: {
+			"NOT_MATCH": "<%= language('account.passwordconfirm.errors.NOT_MATCH') %>"
+		}
+	}
+</script>

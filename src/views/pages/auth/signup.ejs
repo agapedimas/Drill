@@ -1,0 +1,78 @@
+<% 
+    data.page.title = language('authentication.signup.title');
+    data.page.name = language('authentication.signup.title');
+    data.page.description = null;
+    data.page.keywords = null;
+    data.page.thumbnail = null;
+%>
+
+<div class="panel" theme="light" accent="red">
+    <img src="<%= app.path.logo_wordmark %>" ad-goto="/"/>
+    <div class="title"><%= language('authentication.signup.title') %></div>
+    <div class="subtitle"><%= language('authentication.signup.description') %></div>
+    <div class="inputs">
+        <input type="email" id="emailInput" ad-text="<%= language('account.email.title') %>"/>
+        <span class="error hidden" id="emailError"></span>
+        <input type="text" ad-type="name" id="fullnameInput" ad-text="<%= language('account.fullname.title') %>"/>
+        <span class="error hidden" id="fullnameError"></span>
+        <input type="password" id="passwordInput" ad-text="<%= language('account.password.title') %>"/>
+        <span class="error hidden" id="passwordError"></span>
+        <input type="password" ad-type="confirmpassword" id="passwordConfirmInput" ad-text="<%= language('account.passwordconfirm.title') %>"/>
+        <span class="error hidden" id="passwordConfirmError"></span>
+    </div>
+    <div class="actions">
+        <span class="error hidden" id="generalError"></span>
+        <button class="accent" id="signUpButton" disabled>
+            <div class="progressring"></div>
+            <span><%= language('authentication.signup.title') %></span>
+        </button>
+        <div class="suggestion">
+            <%= language('authentication.signin.offer') %>
+            <a class="link" ad-goto="/signin"><%= language('authentication.signin.title') %></a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const signUpForm = new Form([
+            new Field(emailInput, emailError),
+            new Field(fullnameInput, fullnameError),
+            new Field(passwordInput, passwordError),
+            new Field(passwordConfirmInput, passwordConfirmError)
+        ], signUpButton);
+
+    signUpButton.onaction = function() {
+        return new Promise(async function(resolve) {
+            generalError.classList.add("hidden");
+
+            const formData = new FormData();
+            formData.set("email", emailInput.value);
+            formData.set("password", passwordInput.value);
+            formData.set("fullname", fullnameInput.value);
+
+            try {
+                const response = await fetch("/api/signup", {
+                    method: "post",
+                    body: formData
+                });
+
+                const responseBody = await response.json();
+                
+                if (response.ok) {
+                    location.replace(responseBody.data.url);
+                    resolve(true);
+                }
+                else {
+                    generalError.innerText = responseBody.message || "<%= language('authentication.errors.something_went_wrong') %>";
+                    generalError.classList.remove("hidden");
+                    resolve(false);
+                }
+            }
+            catch(error) {
+                generalError.innerText = "<%= language('authentication.errors.something_went_wrong') %>";
+                generalError.classList.remove("hidden");
+                resolve(false);
+            }
+        });
+    }
+</script>

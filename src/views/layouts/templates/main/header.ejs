@@ -1,0 +1,10 @@
+<div class="branding">
+    <img class="logo" src="<%= app.path.logo_wordmark %>"/>
+</div>
+<div class="separator"></div>
+<nav id="mainNavigation">
+    <%- include("./navigation") %>
+</nav>
+<div class="actions">
+    <button ad-goto="/signin"><%= language('authentication.signin.title') %></button>
+</div>

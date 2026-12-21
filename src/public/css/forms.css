@@ -1,0 +1,12 @@
+.popover .list.form {
+}
+    .popover .list.form > .stack:not(.vertical) {
+        grid-auto-columns: var(--input-label-width, auto) auto max-content;
+    }
+        .popover .list.form > .stack span:first-child {
+            font-weight: 600;
+        }
+        .popover .list.form > .stack span.icon {
+            font-size: 0.7em;
+            color: var(--foreground-description);
+        }
