@@ -5,5 +5,6 @@ declare module "express-session" {
         languageId?: string;
         accountId?: string;
         authenticationId?: string;
+        oauthState?: string;
     }
 }

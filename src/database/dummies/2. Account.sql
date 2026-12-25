@@ -1,4 +1,4 @@
-INSERT IGNORE INTO Account (id, email, fullname, password, roleId) 
+INSERT IGNORE INTO Account (id, email, name, password, roleId) 
 VALUES (
     1, 
     'root@agapedimas.com', 

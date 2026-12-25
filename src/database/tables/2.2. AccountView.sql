@@ -1,12 +1,12 @@
-CREATE OR REPLACE VIEW AccountView AS
+CREATE OR REPLACE VIEW account_view AS
 SELECT
-    Account.id, 
+    account.id,
+    google_id, 
     email, 
-    fullname, 
-    created, 
-    Role.name AS role, 
-    pictureId
+    account.name AS name, 
+    created_at, 
+    role.name AS role
 FROM
-    Account
+    account
 JOIN
-    Role ON Role.id = Account.roleId;
+    role ON role.id = account.role_id;

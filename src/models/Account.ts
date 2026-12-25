@@ -1,10 +1,10 @@
-export type AccountRole = "owner" | "admin" | "member";
+export type AccountRole = "admin" | "editor" | "member";
 
 export default interface Account {
     id: string;
+    googleId: string;
     email: string;
-    fullname: string;
-    created: number;
+    name: string;
+    createdAt: number;
     role: AccountRole;
-    pictureId: string | null;
 }

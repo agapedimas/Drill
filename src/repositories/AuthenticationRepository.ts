@@ -10,13 +10,13 @@ export default class AuthenticationRepository {
     }
 
     // Add authentication details and returns authentication ID
-    public async add(accountId: string, ipAddress?: string): Promise<number | null> {
+    public async add(accountId: string, time: number, ipAddress?: string): Promise<number | null> {
         const queryResult = await this.database.doQuery(`
                 REPLACE INTO 
-                    Authentication (accountId, ipAddress)
+                    authentication (account_id, ip_address, time)
                 VALUES 
-                    (?,?)
-            `, [accountId, ipAddress ?? null]
+                    (?,?,?)
+            `, [accountId, ipAddress ?? null, time]
         );
         return queryResult.insertId;
     }
@@ -24,25 +24,25 @@ export default class AuthenticationRepository {
     // Remove account from authentication
     public async removeByAuthenticationId(authenticationId: number): Promise<void> {
         await this.database.doQuery(`
-            DELETE FROM Authentication 
+            DELETE FROM authentication 
             WHERE id = ?
         `, [authenticationId]);
     }
 
     public async removeByAccountId(accountId: string): Promise<void> {
         await this.database.doQuery(`
-            DELETE FROM Authentication 
-            WHERE accountId = ?
+            DELETE FROM authentication 
+            WHERE account_id = ?
         `, [accountId]);
     }
 
     public async findByAuthenticationId(authenticationId: number): Promise<Authentication | null> {
         const queryResult = await this.database.doQuery(`
-            SELECT * FROM Authentication
+            SELECT * FROM authentication
             WHERE id = ?
             LIMIT 1
         `, [authenticationId]);
-        const data = queryResult.rows?.[0];
+        const data = queryResult.rows?.[0] ?? null;
         return data as Authentication;
     }
 
@@ -50,11 +50,11 @@ export default class AuthenticationRepository {
         throw new Error("Not implemented yet.");
 
         const queryResult = await this.database.doQuery(`
-            SELECT * FROM Authentication
+            SELECT * FROM authentication
             WHERE id = ?
             LIMIT 1
         `, [authenticationId]);
-        const data = queryResult.rows?.[0];
+        const data = queryResult.rows?.[0] ?? null;
         return data as Authentication;
     }
 }

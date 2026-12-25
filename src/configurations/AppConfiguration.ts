@@ -1,16 +1,17 @@
 import AppVersion from "../commons/AppVersion.ts";
 
 export default {
-    name: "App",
-    shortName: "App",
-    nameForAdmin: "App for Admin",
+    name: "Drill",
+    shortName: "Drill",
+    nameForAdmin: "Drill for Admin",
+    nameForEditor: "Drill for Editor",
 
     version: new AppVersion(1, 0, 0),
 
     description: "Lorem ipsum",
 
     host: {
-        app: "https://app.agapedimas.com",
+        app: "https://drill.agapedimas.com",
         assets: "https://assets.agapedimas.com"
     },
 
@@ -22,11 +23,13 @@ export default {
     },
 
     repository: {
-        name: "agapedimas/App",
-        url: new URL("https://github.com/agapedimas/App")
+        name: "agapedimas/Drill",
+        url: new URL("https://github.com/agapedimas/Drill")
     },
 
-    port: 3000,
+    googleClientId: process.env.GOOGLE_CLIENT_ID,
+
+    port: 7199,
 
     throttle: {
         isEnabled: false,

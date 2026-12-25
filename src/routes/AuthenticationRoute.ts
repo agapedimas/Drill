@@ -13,19 +13,21 @@ export default class AuthenticationRoute {
         authenticationMiddleware: AuthenticationMiddleware,
         accountMiddleware: AccountMiddleware
     ) {
-        router.postMapping("/api/signin",
-            authenticationController.signIn);
-        router.postMapping("/api/signup", 
-            accountMiddleware.checkRequiredFields,
-            accountMiddleware.checkValidity, 
-            authenticationController.signUp);
 
         router.getMapping("/signin", 
             authenticationMiddleware.needAuthAndRedirect,
             pageController.sendRenderedPage("signin", "auth"));
+
+        router.getMapping("/signin/google",
+            authenticationController.signInWithGoogle);
+
+        router.getMapping("/signin/callback",
+            authenticationController.callbackFromGoogle);
+
         router.getMapping("/signup", 
             authenticationMiddleware.needAuthAndRedirect,
             pageController.sendRenderedPage("signup", "auth"));
+
         router.getMapping("/signout", 
             authenticationController.signOut);
     }

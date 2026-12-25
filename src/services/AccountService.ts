@@ -21,6 +21,10 @@ export default class AccountService {
         return await this.accountRepository.findByAccountId(accountId);
     }
 
+    public async findByGoogleId(googleId: string): Promise<Account | null> {
+        return await this.accountRepository.findByGoogleId(googleId);
+    }
+
     public async findByEmail(email: string): Promise<Account | null> {
         return await this.accountRepository.findByEmail(email);
     }
@@ -30,18 +34,19 @@ export default class AccountService {
      * @throws {AppError} When the email is already registered.
      */
     public async add(
+        googleId: string,
         email: string,
-        fullname: string,
-        password: string,
-        role: string
+        name: string,
+        role: AccountRole
     ): Promise<string | null> {
-        const accountId = HashUtil.generateUniqueId(email + fullname);
+        const accountId = HashUtil.generateUniqueId(email + name);
         email = email.trim();
-        fullname = fullname.trim();
-        password = await HashUtil.toHashString(password);
+        name = name.trim();
+
+        const time: number = Date.now();
 
         await this.checkDuplicates(email);
-        return await this.accountRepository.add(accountId, email, fullname, password, role);
+        return await this.accountRepository.add(accountId, googleId, email, name, time, role);
     }
 
     /**
@@ -50,37 +55,25 @@ export default class AccountService {
      */
     public async update(
         accountId: string,
+        googleId?: string,
         email?: string,
-        fullname?: string,
-        password?: string
+        name?: string,
     ): Promise<boolean> {
         if (email) {
             email = email.trim();
             await this.checkDuplicates(email);
         }
         
-        if (fullname) 
-            fullname = fullname.trim();
-
-        if (password)
-            password = await HashUtil.toHashString(password);
+        if (name) 
+            name = name.trim();
 
         await this.checkExistence(accountId);
-        return await this.accountRepository.update(accountId, email, fullname, password);
+        return await this.accountRepository.update(accountId, googleId, email, name);
     }
 
     public async remove(accountId: string): Promise<boolean> {
         await this.checkExistence(accountId);
         return await this.accountRepository.remove(accountId);
-    }
-
-    public async areCredentialsValid(email: string, password: string): Promise<boolean> {
-        const saltAndHashedPassword = await this.accountRepository.getSaltAndHashedPassword(email);
-        
-        if (saltAndHashedPassword == null)
-            return false;
-        
-        return await HashUtil.isMatch(password, saltAndHashedPassword);
     }
 
     public async getRole(accountId: string): Promise<AccountRole> {
@@ -89,27 +82,10 @@ export default class AccountService {
 
     public async getPicture(accountId: string, pictureId: string): Promise<Buffer | null> {
         // Check picture ID for safety
-        if (pictureId !== await this.accountRepository.getPictureId(accountId)) {
-            return null;
-        }
-        return await this.accountRepository.getPicture(accountId);
-    }
-
-    public async setPicture(accountId: string, buffer: Buffer): Promise<string> {
-        buffer = 
-            await ImageUtil.resizeBuffer(buffer, { 
-                width: 720, 
-                height: 720, 
-                horizontalAlignment: "center", 
-                verticalAlignment: "center" 
-            });
-
-        const pictureId = HashUtil.generateUniqueId(accountId);
-        return this.accountRepository.setPicture(accountId, pictureId, buffer);
-    }
-
-    public async removePicture(accountId: string): Promise<boolean> {
-        return this.accountRepository.removePicture(accountId);
+        // if (pictureId !== await this.accountRepository.getPictureId(accountId)) {
+        //     return null;
+        // }
+        // return await this.accountRepository.getPicture(accountId);
     }
 
     private async checkExistence(accountId: string): Promise<void> {

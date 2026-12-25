@@ -128,7 +128,7 @@ class Form {
         else if (fieldElement.getAttribute("ad-type") == "name") {
             validityStatus = InputValidator.checkEntityName(fieldElement.value);
             if (errorElement)
-                errorElement.innerHTML = INPUT_VALIDATOR_ERRORS.fullname[validityStatus];
+                errorElement.innerHTML = INPUT_VALIDATOR_ERRORS.name[validityStatus];
         }
         else if (fieldElement.type == "tel") {
             validityStatus = InputValidator.checkPhoneNumber(fieldElement.value);

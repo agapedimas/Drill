@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS Role 
+CREATE TABLE IF NOT EXISTS role 
     (
         id INT 
             NOT NULL
@@ -12,6 +12,6 @@ CREATE TABLE IF NOT EXISTS Role
     ) 
 ENGINE=InnoDB DEFAULT CHARSET=ascii COLLATE=ascii_bin;
 
-    -- Add default roles
-    INSERT IGNORE INTO Role (id, name) 
-    VALUES (1, 'owner'), (2, 'admin'), (3, 'member');
+-- Add default Roles
+INSERT IGNORE INTO Role (id, name) 
+VALUES (1, 'admin'), (2, 'editor'), (3, 'member');

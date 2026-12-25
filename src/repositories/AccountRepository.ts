@@ -18,7 +18,7 @@ export default class AccountRepository {
 
     public async findAll(): Promise<Account[]> {
         const queryResult = await this.database.doQuery(`
-            SELECT * FROM AccountView
+            SELECT * FROM account_view
             `);
         const rows = queryResult.rows ?? [];
         return rows as Account[];
@@ -27,156 +27,87 @@ export default class AccountRepository {
     public async findByAccountId(accountId: string): Promise<Account | null> {
         const queryResult = await this.database.doQuery(`
             SELECT *
-            FROM AccountView
+            FROM account_view
             WHERE id = ?
             LIMIT 1
             `, [accountId]);
-        const data = queryResult.rows?.[0];
+        const data = queryResult.rows?.[0] ?? null;
+        return data as Account;
+    }
+
+    public async findByGoogleId(googleId: string): Promise<Account | null> {
+        const queryResult = await this.database.doQuery(`
+            SELECT *
+            FROM account_view
+            WHERE google_id = ?
+            LIMIT 1
+            `, [googleId]);
+        const data = queryResult.rows?.[0] ?? null;
         return data as Account;
     }
 
     public async findByEmail(email: string): Promise<Account | null> {
         const queryResult = await this.database.doQuery(`
             SELECT *
-            FROM AccountView
+            FROM account_view
             WHERE email = ?
             LIMIT 1
             `, [email]);
-        const data = queryResult.rows?.[0];
+        const data = queryResult.rows?.[0] ?? null;
         return data as Account;
     }
 
     public async add(
         accountId: string,
+        googleId: string,
         email: string,
-        fullname: string,
-        saltAndHashedPassword: string,
+        name: string,
+        createdAt: number,
         role: string
     ): Promise<string | null> {
         const queryResult = await this.database.doQuery(`
             INSERT INTO Account
-                (id, email, fullname, password, roleId)
+                (id, google_id, email, name, created_at, role_id)
             VALUES
-                (?, ?, ?, ?, (SELECT id FROM Role WHERE name=?))
-            `, [accountId, email, fullname, saltAndHashedPassword, role]);
+                (?, ?, ?, ?, ?, (SELECT id FROM Role WHERE name=?))
+            `, [accountId, googleId, email, name, createdAt, role]);
         return accountId;
     }
 
     public async update(
         accountId: string,
+        googleId?: string,
         email?: string,
-        fullname?: string,
-        saltAndHashedPassword?: string
+        name?: string
     ): Promise<boolean> {
         const queryResult = await this.database.doQuery(`
-            UPDATE Account
+            UPDATE account
             SET
+                google_id = COALESCE(?, google_id),
                 email = COALESCE(?, email),
-                fullname = COALESCE(?, fullname),
-                password = COALESCE(?, password)
+                name = COALESCE(?, name)
             WHERE
                 id = ?
-            `, [email ?? null, fullname ?? null, saltAndHashedPassword ?? null, accountId]);
+            `, [googleId ?? null, email ?? null, name ?? null, accountId]);
         return queryResult.isSuccess;
     }
 
     public async remove(accountId: string): Promise<boolean> {
-        await this.removePicture(accountId);
         const queryResult = await this.database.doQuery(`
-            DELETE FROM Account
+            DELETE FROM account
             WHERE id = ?
             `, [accountId]);
         return queryResult.isSuccess;
-    }
-
-    public async getSaltAndHashedPassword(email: string): Promise<string | null> {
-        const queryResult = await this.database.doQuery(`
-            SELECT password
-            FROM Account
-            WHERE email = ?
-            LIMIT 1
-            `, [email]);
-        const data = queryResult.rows?.[0];
-        return data?.password;
     }
 
     public async getRole(accountId: string): Promise<AccountRole> {
         const queryResult = await this.database.doQuery(`
             SELECT role
-            FROM AccountView
+            FROM account_view
             WHERE id = ?
             LIMIT 1
             `, [accountId]);
-        const data = queryResult.rows?.[0];
+        const data = queryResult.rows?.[0] ?? null;
         return data?.role;
-    }
-
-    public async getPictureId(accountId: string): Promise<string | null> {
-        const queryResult = await this.database.doQuery(`
-            SELECT pictureId 
-            FROM Account
-            WHERE id = ?
-            `, [accountId]);
-        const account = queryResult.rows?.[0] as Account;
-        return account?.pictureId;
-    }
-
-    private async setPictureId(accountId: string, pictureId: string | null): Promise<boolean> {
-        const queryResult = await this.database.doQuery(`
-            UPDATE Account
-            SET pictureId = ?
-            WHERE id = ?
-            `, [pictureId, accountId]);
-        return queryResult.isSuccess;
-    }
-
-    public async getPicture(accountId: string): Promise<Buffer | null> {
-        const pictureId = await this.getPictureId(accountId);
-
-        if (pictureId == null)
-            return null;
-
-        const picturePath = this.pictureFolderPath + "/" + pictureId;
-
-        try {
-            return await fs.readFile(picturePath);
-        }
-        catch(err) {
-            console.error(err);
-            return null;
-        }
-    }
-
-    public async setPicture(accountId: string, newPictureId: string, buffer: Buffer): Promise<string> {
-        const pictureFilePath = path.join(this.pictureFolderPath, newPictureId);
-        await fs.mkdir(this.pictureFolderPath, { recursive: true });
-        
-        // Save to disk
-        await fs.writeFile(pictureFilePath, buffer);
-        
-        // Remove old picture
-        await this.removePicture(accountId);
-        // Update database
-        await this.setPictureId(accountId, null);
-
-        return newPictureId;
-    }
-
-    public async removePicture(accountId: string): Promise<boolean> {
-        // Remove old picture if exists
-        const oldPictureId = await this.getPictureId(accountId);
-        if (oldPictureId) {
-            try {
-                await fs.unlink(path.join(this.pictureFolderPath, oldPictureId));
-            }
-            catch (error) {
-                console.error(error);
-            }
-        }
-
-        // Update database
-        await this.setPictureId(accountId, null);
-        
-        return true;
     }
 }

@@ -20,9 +20,9 @@ export default class AccountMiddleware extends Bindable {
         next: NextFunction
     ): Promise<Response | void> {
         const { accountId } = request.params;
-        const { email, fullname, password } = request.body;
+        const { email, name, password } = request.body;
 
-        if (ValidatorUtil.areFieldsEmpty(email, fullname, password) === true)
+        if (ValidatorUtil.areFieldsEmpty(email, name, password) === true)
             throw new AppError(400, "ACCOUNT_REQUIRED_FIELDS");
 
         return next();
@@ -34,7 +34,7 @@ export default class AccountMiddleware extends Bindable {
         next: NextFunction
     ): Promise<Response | void> {
         const { accountId } = request.params;
-        const { email, fullname, password } = request.body;
+        const { email, name, password } = request.body;
 
         const file: FileUpload.UploadedFile = request.files?.file as FileUpload.UploadedFile;
         const buffer: Buffer | null = file?.data;
@@ -50,19 +50,19 @@ export default class AccountMiddleware extends Bindable {
             
             request.body.email = email.trim();
         }
-        if (fullname) {
-            const validationResult = ValidatorUtil.checkEntityNameValidity(fullname.trim());
+        if (name) {
+            const validationResult = ValidatorUtil.checkEntityNameValidity(name.trim());
             
             if (validationResult == "INVALID")
-                throw new AppError(400, "ACCOUNT_FULLNAME_INVALID");
+                throw new AppError(400, "ACCOUNT_NAME_INVALID");
 
             if (validationResult == "TOO_LONG")
-                throw new AppError(400, "ACCOUNT_FULLNAME_TOO_LONG");
+                throw new AppError(400, "ACCOUNT_NAME_TOO_LONG");
 
             if (validationResult == "TOO_SHORT")
-                throw new AppError(400, "ACCOUNT_FULLNAME_TOO_SHORT");
+                throw new AppError(400, "ACCOUNT_NAME_TOO_SHORT");
 
-            request.body.fullname = fullname.trim();
+            request.body.name = name.trim();
         }
         if (password) {
             const validationResult = ValidatorUtil.checkPasswordValidity(password);
@@ -95,7 +95,7 @@ export default class AccountMiddleware extends Bindable {
         next: NextFunction
     ): Promise<Response | void> {
         const { accountId } = request.params;
-        const { email, fullname, password } = request.body;
+        const { email, name, password } = request.body;
 
         // Users are not allowed to modify other user's info
         if (request.session.accountId !== accountId) {

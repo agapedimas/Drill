@@ -23,8 +23,8 @@
             "NOT_MATCH": "Password confirmation doesn't match."
         }
     },
-    "fullname": {
-        "title": "Full Name",
+    "Name": {
+        "title": "Name",
         "errors": {
             "INVALID": "Name should only contains alphabetics.",
             "TOO_LONG": "Name max length is 255 characters.",

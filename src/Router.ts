@@ -40,6 +40,8 @@ import MainRoute from "./routes/MainRoute.ts";
 import ErrorHandler from "./middlewares/handlers/ErrorHandler.ts";
 import NotFoundHandler from "./middlewares/handlers/NotFoundHandler.ts";
 
+import GoogleAuthenticationService from "./services/GoogleAuthenticationService.ts";
+
 
 export default class Router {
     private readonly database: Database;
@@ -186,10 +188,12 @@ export default class Router {
             accountMiddleware);
 
         const authorizationMiddleware = new AuthorizationMiddleware(accountService);
+
+        const googleAuthenticationService = new GoogleAuthenticationService();
         
         const authenticationRepository = new AuthenticationRepository(this.database);
         const authenticationService = new AuthenticationService(authenticationRepository);
-        const authenticationController = new AuthenticationController(authenticationService, accountService);
+        const authenticationController = new AuthenticationController(authenticationService, accountService, googleAuthenticationService);
         const authenticationMiddleware = new AuthenticationMiddleware(authenticationService);
         
         new AuthenticationRoute(

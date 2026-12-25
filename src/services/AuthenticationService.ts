@@ -8,7 +8,8 @@ export default class AuthenticationService {
     }
 
     public async add(accountId: string, ipAddress?: string): Promise<number | null> {
-        return await this.authenticationRepository.add(accountId, ipAddress);
+        const time: number = Date.now();
+        return await this.authenticationRepository.add(accountId, time, ipAddress);
     }
 
     public async removeByAuthenticationId(authenticationId: number): Promise<void> {
