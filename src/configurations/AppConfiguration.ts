@@ -6,7 +6,7 @@ export default {
     nameForAdmin: "Drill for Admin",
     nameForEditor: "Drill for Editor",
 
-    version: new AppVersion(1, 0, 0),
+    version: new AppVersion(2, 1, 0),
 
     description: "Lorem ipsum",
 

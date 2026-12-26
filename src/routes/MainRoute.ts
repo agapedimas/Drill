@@ -17,16 +17,16 @@ export default class MainRoute {
             pageController.sendRenderedPage("faq", "main"));
 
         router.getMapping("/admin", 
-            authorizationMiddleware.viewAsAdminOrOwner,
+            authorizationMiddleware.viewAsAdminOrEditor,
             pageController.sendRenderedPage("index", "admin"));
 
         router.getMapping("/admin/home",
-            authorizationMiddleware.viewAsAdminOrOwner,
+            authorizationMiddleware.viewAsAdminOrEditor,
             accountMiddleware.assignAccountInfo,
             pageController.sendRenderedPage("home", "admin"));
 
         router.getMapping("/admin/settings",
-            authorizationMiddleware.viewAsAdminOrOwner,
+            authorizationMiddleware.viewAsAdminOrEditor,
             accountMiddleware.assignAccountInfo,
             pageController.sendRenderedPage("settings", "admin"));
     }

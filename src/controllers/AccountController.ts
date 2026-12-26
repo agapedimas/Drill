@@ -15,58 +15,27 @@ export default class AccountController extends Bindable {
     }
 
     public async getPicture(
-        request: Request<{ accountId: string, pictureId: string }>, 
+        request: Request<{ accountId: string }>, 
         response: Response
     ): Promise<Response | void> {
-        const { accountId, pictureId } = request.params;
-        const buffer = await this.accountService.getPicture(accountId, pictureId);
+        const { accountId } = request.params;
 
-        if (buffer) {
-            // Set cache of profile picture to 1 year, because it can be refreshed with 'pictureId'
+        if (accountId == "default") {
+            const buffer = await this.accountService.getDefaultPicture();
+            // Set cache of profile picture to 1 year
             response.header("Cache-Control", "public, max-age=31536000");
             response.header("Content-Type", "image/webp");
             return ResponseUtil.sendBufferResponse(response, buffer);
         }
         else {
-            // Redirect to default profile picture if not available
-            return response.redirect("/pp/default");
+            const pictureUrl = await this.accountService.getPictureUrl(accountId);
+            if (pictureUrl) {
+                return response.redirect(pictureUrl);
+            }
+            else {
+                // Redirect to default profile picture if not available
+                return response.redirect("/pp/default");
+            }
         }
-    }
-
-    public async setPicture(
-        request: Request<{ accountId: string }>, 
-        response: Response
-    ): Promise<Response> {
-        const { accountId } = request.params;
-
-        type NewType = FileUpload.UploadedFile;
-
-        const file: NewType = request.files?.file as FileUpload.UploadedFile;
-        const buffer: Buffer | null = file?.data;
-
-        if (buffer) {
-            const newPictureId: string = await this.accountService.setPicture(accountId, buffer);
-            
-            if (newPictureId)
-                return ResponseUtil.sendApiResponse(response, 200, null, { pictureId: newPictureId });
-            else
-                throw new AppError(500, "ACCOUNT_SET_PICTURE_FAILED");
-        }
-        else {
-            return ResponseUtil.sendApiResponse(response, 200);
-        }
-    }
-
-    public async removePicture(
-        request: Request<{ accountId: string }>, 
-        response: Response
-    ): Promise<Response> {
-        const { accountId } = request.params;
-        const isSuccess: boolean = await this.accountService.removePicture(accountId);
-        
-        if (isSuccess)
-            return ResponseUtil.sendApiResponse(response, 200);
-        else
-            throw new AppError(500, "ACCOUNT_REMOVE_PICTURE_FAILED");
     }
 }

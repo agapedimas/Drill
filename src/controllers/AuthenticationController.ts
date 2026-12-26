@@ -58,6 +58,13 @@ export default class AuthenticationController extends Bindable {
 
             // Sign in
             if (account) {
+                await this.accountService.update(
+                    account.id,
+                    googleAccount.id, 
+                    googleAccount.email,
+                    googleAccount.name ?? "User",
+                    googleAccount.pictureUrl ?? null);
+
                 const authenticationId = await this.authenticationService.add(account!.id, request.ip);
                 
                 if (authenticationId) {
@@ -65,7 +72,6 @@ export default class AuthenticationController extends Bindable {
                     request.session.accountId = String(account.id);
                     // If success, redirect to home page
                     return response.redirect("/admin");
-                    return ResponseUtil.sendApiResponse(response, 200, null, { url: "/admin/" });
                 }
                 else {
                     throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED");
@@ -77,6 +83,7 @@ export default class AuthenticationController extends Bindable {
                     googleAccount.id, 
                     googleAccount.email,
                     googleAccount.name ?? "User",
+                    googleAccount.pictureUrl ?? null,
                     "member");
 
                 if (newAccountId) {

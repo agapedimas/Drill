@@ -37,6 +37,7 @@ export default class AccountService {
         googleId: string,
         email: string,
         name: string,
+        pictureUrl: string | null,
         role: AccountRole
     ): Promise<string | null> {
         const accountId = HashUtil.generateUniqueId(email + name);
@@ -46,7 +47,7 @@ export default class AccountService {
         const time: number = Date.now();
 
         await this.checkDuplicates(email);
-        return await this.accountRepository.add(accountId, googleId, email, name, time, role);
+        return await this.accountRepository.add(accountId, googleId, email, name, pictureUrl, time, role);
     }
 
     /**
@@ -58,17 +59,18 @@ export default class AccountService {
         googleId?: string,
         email?: string,
         name?: string,
+        pictureUrl?: string | null,
     ): Promise<boolean> {
         if (email) {
             email = email.trim();
-            await this.checkDuplicates(email);
+            await this.checkDuplicates(email, accountId);
         }
         
         if (name) 
             name = name.trim();
 
         await this.checkExistence(accountId);
-        return await this.accountRepository.update(accountId, googleId, email, name);
+        return await this.accountRepository.update(accountId, googleId, email, name, pictureUrl);
     }
 
     public async remove(accountId: string): Promise<boolean> {
@@ -76,16 +78,16 @@ export default class AccountService {
         return await this.accountRepository.remove(accountId);
     }
 
-    public async getRole(accountId: string): Promise<AccountRole> {
+    public async getRole(accountId: string): Promise<AccountRole | null> {
         return await this.accountRepository.getRole(accountId);
     }
 
-    public async getPicture(accountId: string, pictureId: string): Promise<Buffer | null> {
-        // Check picture ID for safety
-        // if (pictureId !== await this.accountRepository.getPictureId(accountId)) {
-        //     return null;
-        // }
-        // return await this.accountRepository.getPicture(accountId);
+    public async getDefaultPicture(): Promise<Buffer> {
+        return await this.accountRepository.getDefaultPicture();
+    }
+
+    public async getPictureUrl(accountId: string): Promise<string | null> {
+        return await this.accountRepository.getPictureUrl(accountId);
     }
 
     private async checkExistence(accountId: string): Promise<void> {
@@ -93,8 +95,14 @@ export default class AccountService {
             throw new AppError(404, "ACCOUNT_NOT_EXISTS");
     }
 
-    private async checkDuplicates(email: string): Promise<void> {
-        if (await this.findByEmail(email) !== null)
+    private async checkDuplicates(email: string, accountId?: string): Promise<void> {
+        let account;
+        if (accountId)
+            account = await this.findByAccountId(accountId)
+
+        const existingEmailAccount = await this.findByEmail(email);
+
+        if (existingEmailAccount !== null && existingEmailAccount.email !== account?.email)
             throw new AppError(409, "ACCOUNT_EMAIL_ALREADY_EXISTS");
     }
 }

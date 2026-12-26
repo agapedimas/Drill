@@ -23,7 +23,7 @@ export default class AuthorizationMiddleware extends Bindable {
 
         const accountRole = await this.accountService.getRole(accountId);
         
-        if (roleNames.includes(accountRole) === false)
+        if (accountRole == null || roleNames.includes(accountRole) === false)
             throw new AppError(403, "FORBIDDEN");
         
         return next();
@@ -38,7 +38,7 @@ export default class AuthorizationMiddleware extends Bindable {
         
         const accountRole = await this.accountService.getRole(accountId);
 
-        if (roleNames.includes(accountRole) === false)
+        if (accountRole == null || roleNames.includes(accountRole) === false)
             return response.redirect("/signout");
         
         return next();
@@ -52,20 +52,20 @@ export default class AuthorizationMiddleware extends Bindable {
         return this.viewAs(["admin"], request, response, next);
     }
 
-    public async accessAsAdminOrOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
-        return this.accessAs(["admin", "owner"], request, response, next);
+    public async accessAsAdminOrEditor(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.accessAs(["admin", "editor"], request, response, next);
     }
 
-    public async viewAsAdminOrOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
-        return this.viewAs(["admin", "owner"], request, response, next);
+    public async viewAsAdminOrEditor(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.viewAs(["admin", "editor"], request, response, next);
     }
 
-    public async accessAsOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
-        return this.accessAs(["owner"], request, response, next);
+    public async accessAsEditor(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.accessAs(["editor"], request, response, next);
     }
 
-    public async viewAsOwner(request: Request, response: Response, next: NextFunction): Promise<void> {
-        return this.viewAs(["owner"], request, response, next);
+    public async viewAsEditor(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return this.viewAs(["editor"], request, response, next);
     }
 
     public async accessAsMember(request: Request, response: Response, next: NextFunction): Promise<void> {

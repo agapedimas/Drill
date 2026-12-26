@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS account
             CHARACTER SET ascii COLLATE ascii_bin
             NOT NULL,
         google_id VARCHAR(255) 
-            CHARACTER SET ascii COLLATE ascii_bin,
+            CHARACTER SET ascii COLLATE ascii_bin
+            NOT NULL,
         email VARCHAR(128)
             CHARACTER SET ascii COLLATE ascii_bin 
             NOT NULL,
@@ -15,6 +16,8 @@ CREATE TABLE IF NOT EXISTS account
             NOT NULL, 
         role_id INT
             NOT NULL,
+        picture_url VARCHAR(2048) 
+            CHARACTER SET ascii COLLATE ascii_bin,
 
         PRIMARY KEY (id),
         UNIQUE KEY email (email),

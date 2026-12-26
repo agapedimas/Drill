@@ -9,16 +9,7 @@ export default class AccountRoute {
         accountController: AccountController,
         accountMiddleware: AccountMiddleware
     ) {
-        router.getMapping("/pp/:accountId/:pictureId", 
+        router.getMapping("/pp/:accountId", 
             accountController.getPicture);
-
-        router.postMapping("/pp/:accountId", 
-            accountMiddleware.checkAccess, 
-            accountMiddleware.checkValidity, 
-            accountController.setPicture);
-
-        router.deleteMapping("/pp/:accountId", 
-            accountMiddleware.checkAccess, 
-            accountController.removePicture);
     }
 }

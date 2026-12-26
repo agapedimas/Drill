@@ -5,7 +5,8 @@ SELECT
     email, 
     account.name AS name, 
     created_at, 
-    role.name AS role
+    role.name AS role,
+    picture_url
 FROM
     account
 JOIN

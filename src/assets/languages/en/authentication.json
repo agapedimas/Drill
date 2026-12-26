@@ -1,6 +1,9 @@
 {
     "signin": {
         "title": "Sign In",
+        "with_google": {
+            "title": "Sign In with Google"
+        },
         "description": "Sign in to access some stuffs.",
         "offer": "Already have an account?"
     },
