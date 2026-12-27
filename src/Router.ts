@@ -157,8 +157,11 @@ export default class Router {
             const refinedPath = refinePathResult.refinedPath;
         
             // If the new path needs refresh
-            if (refinePathResult.needRefresh == true)
-                return response.redirect("/" + refinedPath);
+            if (refinePathResult.needRefresh == true) {
+                // Set cache of redirect to 1 year
+                response.header("Cache-Control", "public, max-age=31536000");
+                return response.status(301).redirect("/" + refinedPath);
+            }
 
             next();
         })

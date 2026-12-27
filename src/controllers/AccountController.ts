@@ -30,11 +30,15 @@ export default class AccountController extends Bindable {
         else {
             const pictureUrl = await this.accountService.getPictureUrl(accountId);
             if (pictureUrl) {
-                return response.redirect(pictureUrl);
+                // Set cache of profile picture to 1 day
+                response.header("Cache-Control", "public, max-age=86400");
+                return response.status(302).redirect(pictureUrl);
             }
             else {
                 // Redirect to default profile picture if not available
-                return response.redirect("/pp/default");
+                // and set cache of default profile picture to 5 minutes
+                response.header("Cache-Control", "public, max-age=300");
+                return response.status(307).redirect("/pp/default");
             }
         }
     }

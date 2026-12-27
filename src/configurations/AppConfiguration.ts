@@ -16,9 +16,9 @@ export default {
     },
 
     path: {
-        logo: "/assets/logo.webp",
-        logo_wordmark: "/assets/logo_wordmark.webp",
-        logo_monochrome: "/assets/logo_monochrome.webp",
+        logo: "https://assets.agapedimas.com/icon_logo.ico",
+        logo_wordmark: "https://assets.agapedimas.com/icon_text.png",
+        logo_monochrome: "https://assets.agapedimas.com/icon_logo.ico",
         thumbnail: "/assets/thumbnail.webp"
     },
 

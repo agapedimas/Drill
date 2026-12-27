@@ -24,16 +24,16 @@
     box-shadow: 0 5px 35px 0px rgba(0, 0, 0, 0.15);
     overflow-y: auto;
 }
-    .panel img {
+    .panel > img {
         height: 1.55em;
         cursor: pointer;
         opacity: 1;
         transition: 0.25s opacity;
     }
-    .panel img:hover {
+    .panel > img:hover {
         opacity: 0.7;
     }
-    .panel img:active {
+    .panel > img:active {
         opacity: 0.5;
     }
     .panel .title {
@@ -43,7 +43,6 @@
     }
     .panel .subtitle {
         font-size: 1.25em;
-        margin: 0 0 25px;
     }
     .panel .inputs {
         display: grid;
@@ -76,10 +75,13 @@
         }
         .panel .actions button {
             padding: 0.6em 0.8em;
-            margin: 1em 0;
+            margin: 1em 0 0;
         }
             .panel .actions button .progressring {
                 width: 1em;
+                height: 1em;
+            }
+            .panel .actions button img {
                 height: 1em;
             }
             .panel:not(.loading) .actions button .progressring {
