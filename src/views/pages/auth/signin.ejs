@@ -8,10 +8,12 @@
 
 <div class="panel" theme="light" accent="red">
     <img src="<%= app.path.logo_wordmark %>" ad-goto="/"/>
-    <div class="title"><%= language('authentication.signin.title') %></div>
+    <div class="title"><%= app.name %></div>
     <div class="subtitle"><%= language('authentication.signin.description') %></div>
     <div class="actions">
-        <span class="error hidden" id="generalError"></span>
+        <% if (data.error) { %>
+            <span class="error"><%= data.error.messageDictionary ? language(data.error.messageDictionary) : language("authentication.errors.something_went_wrong") %></span>
+        <% } %>
         <button ad-goto="/signin/google">
             <img src="/assets/logo_google.webp"/>
             <span><%= language('authentication.signin.with_google.title') %></span>

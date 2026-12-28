@@ -33,13 +33,13 @@ export default class AuthorizationMiddleware extends Bindable {
         const accountId = request.session.accountId;
 
         if (accountId == null)
-            return response.redirect("/signout");
+            return response.redirect("/signin");
         
         
         const accountRole = await this.accountService.getRole(accountId);
 
         if (accountRole == null || roleNames.includes(accountRole) === false)
-            return response.redirect("/signout");
+            return response.redirect("/signin");
         
         return next();
     }
@@ -74,5 +74,13 @@ export default class AuthorizationMiddleware extends Bindable {
 
     public async viewAsMember(request: Request, response: Response, next: NextFunction): Promise<void> {
         return this.viewAs(["member"], request, response, next);
+    }
+
+    public async redirectToMemberDashboard(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return response.redirect("/home");
+    }
+
+    public async redirectToAdminDashboard(request: Request, response: Response, next: NextFunction): Promise<void> {
+        return response.redirect("/admin/home");
     }
 }

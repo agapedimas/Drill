@@ -11,13 +11,20 @@ export default class MainRoute {
         authorizationMiddleware: AuthorizationMiddleware
     ) {
         router.getMapping("/", 
-            pageController.sendRenderedPage("index", "main"));
-            
-        router.getMapping("/faq", 
-            pageController.sendRenderedPage("faq", "main"));
+            authorizationMiddleware.redirectToMemberDashboard);
 
-        router.getMapping("/admin", 
+        router.getMapping("/home", 
+            accountMiddleware.assignAccountInfo,
+            pageController.sendRenderedPage("home", "member"));
+
+        router.getMapping("/settings",
+            authorizationMiddleware.viewAsMember,
+            accountMiddleware.assignAccountInfo,
+            pageController.sendRenderedPage("settings", "member"));
+
+        router.getMapping("/admin",
             authorizationMiddleware.viewAsAdminOrEditor,
+            authorizationMiddleware.redirectToAdminDashboard,
             pageController.sendRenderedPage("index", "admin"));
 
         router.getMapping("/admin/home",

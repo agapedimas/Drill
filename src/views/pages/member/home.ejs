@@ -1,0 +1,34 @@
+<% data.page.title = language("home.title") %>
+
+<style>
+    #profilePictureImage {
+        position: relative;
+        right: 0;
+        top: calc(var(--padding) * -1 - 40px);
+        float: right;
+        width: 40px;
+        aspect-ratio: 1;
+        border-radius: 100%;
+        transition: 0.1s filter;
+    }
+    #profilePictureImage:hover {
+        filter: var(--filter-accent-plain-hover);
+    }
+    #profilePictureImage:active {
+        filter: var(--filter-accent-plain-active);
+    }
+</style>
+
+<div class="header">
+    <div class="title"><%= data.page.title %></div>
+</div>
+
+<div class="content">
+    <% if (data.account) { %> 
+        <img id="profilePictureImage" ad-goto="/settings" src="/pp/<%= data.account?.id %> %>" referrerpolicy="no-referrer" alt="Profile Picture"/>
+    <% } else { %>
+        <img id="profilePictureImage" ad-goto="/signin" src="/pp/default" alt="Profile Picture"/>
+    <% } %>
+</div>
+
+<script></script>

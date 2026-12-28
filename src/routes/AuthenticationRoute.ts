@@ -14,8 +14,8 @@ export default class AuthenticationRoute {
         accountMiddleware: AccountMiddleware
     ) {
 
-        router.getMapping("/signin", 
-            authenticationMiddleware.needAuthAndRedirect,
+        router.getMapping("/signin",
+            authenticationMiddleware.assignSignInErrorInfo,
             pageController.sendRenderedPage("signin", "auth"));
 
         router.getMapping("/signin/google",
@@ -23,10 +23,6 @@ export default class AuthenticationRoute {
 
         router.getMapping("/signin/callback",
             authenticationController.callbackFromGoogle);
-
-        router.getMapping("/signup", 
-            authenticationMiddleware.needAuthAndRedirect,
-            pageController.sendRenderedPage("signup", "auth"));
 
         router.getMapping("/signout", 
             authenticationController.signOut);

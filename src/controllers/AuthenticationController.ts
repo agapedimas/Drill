@@ -41,18 +41,18 @@ export default class AuthenticationController extends Bindable {
         response.redirect(authorizationUrl);
     };
 
-    public async callbackFromGoogle(request: Request, response: Response): Promise<void> {
+    public async callbackFromGoogle(request: Request, response: Response, next: NextFunction): Promise<void> {
         const { code, state, error } = request.query;
 
-        if (error || typeof code !== "string" || typeof state !== "string")
-            return response.redirect("/signin?error=google_auth_failed");
-
-        if (state !== request.session.oauthState)
-            throw new AppError(403, "AUTHENTICATION_OAUTH_STATE_INVALID");
-
-        delete request.session.oauthState;
-
         try {
+            if (error || typeof code !== "string" || typeof state !== "string")
+                throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
+
+            if (state !== request.session.oauthState)
+                throw new AppError(400, "AUTHENTICATION_SIGNIN_INVALID", "authentication.errors.invalid_authentication");
+
+            delete request.session.oauthState;
+            
             const googleAccount: GoogleAccount = await this.googleAuthenticationService.authenticate(code);
             let account = await this.accountService.findByGoogleId(googleAccount.id);
 
@@ -71,10 +71,13 @@ export default class AuthenticationController extends Bindable {
                     request.session.authenticationId = String(authenticationId);
                     request.session.accountId = String(account.id);
                     // If success, redirect to home page
-                    return response.redirect("/admin");
+                    if (account.role == "admin")
+                        return response.redirect("/admin");
+                    else
+                        return response.redirect("/");
                 }
                 else {
-                    throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED");
+                    throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
                 }
             }
             // Sign up
@@ -94,20 +97,26 @@ export default class AuthenticationController extends Bindable {
                         request.session.authenticationId = String(authenticationId);
                         request.session.accountId = String(newAccountId);
                         // If success, redirect to home page
-                        return response.redirect("/admin");
+                        return response.redirect("/");
                     }
                     else {
-                        throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED");
+                        throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
                     }
                 }
                 else {
-                    throw new AppError(500, "AUTHENTICATION_SIGNUP_FAILED");
+                    throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
                 }
             }
         }
         catch (error) {
             console.error("Google authentication error:", error);
-            return response.redirect("/signin?error=google_auth_failed");
+
+            if (error instanceof AppError)
+                request.session.error = error;
+            else
+                request.session.error = new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
+
+            return response.redirect("/signin/");
         }
     };
     
@@ -118,6 +127,6 @@ export default class AuthenticationController extends Bindable {
         }
 
         delete request.session.accountId;
-        return response.redirect("/signin");
+        return response.redirect("/");
     }
 }

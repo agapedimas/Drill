@@ -21,6 +21,7 @@
     },
     "errors": {
         "incorrect_credentials": "Email or password are incorrect.",
-        "something_went_wrong": "Something went wrong. Try again later."
+        "something_went_wrong": "Something went wrong. Try again later.",
+        "invalid_authentication": "It seems something is interrupting your authentication. Let us look into that and try again later."
     }
 }

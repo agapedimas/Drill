@@ -1,0 +1,15 @@
+<header class="titlebar">
+	<img class="icon" src="<%= app.path.logo_monochrome %>"/>
+	<span class="name"><%= app.name %></span>
+</header>
+
+<div class="root">
+	<nav class="sidebar">
+        <%- include("./navigation") %>
+	</nav>
+	<section class="main">
+		<div class="activity">
+            <%- body %>
+		</div>
+	</section>
+</div>

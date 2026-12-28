@@ -1,6 +1,4 @@
-<% 
-    data.page.title = language('home.title');
-%>
+<% data.page.title = language("home.title") %>
 
 <style>
     #profilePictureImage {
@@ -22,11 +20,11 @@
 </style>
 
 <div class="header">
-    <div class="title"><%= language('home.title') %></div>
+    <div class="title"><%= data.page.title %></div>
 </div>
 
 <div class="content">
-    <img id="profilePictureImage" ad-goto="/admin/settings" src="/pp/<%= data.account.id %>/<%= data.account.pictureId %>" referrerpolicy="no-referrer" alt="Profile Picture"/>
+    <img id="profilePictureImage" ad-goto="/admin/settings" src="/pp/<%= data.account.id %> %>" referrerpolicy="no-referrer" alt="Profile Picture"/>
 </div>
 
 <script></script>

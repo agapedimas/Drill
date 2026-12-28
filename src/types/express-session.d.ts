@@ -1,4 +1,5 @@
 import "express-session";
+import AppError from "../commons/AppError";
 
 declare module "express-session" {
     interface SessionData {
@@ -6,5 +7,6 @@ declare module "express-session" {
         accountId?: string;
         authenticationId?: string;
         oauthState?: string;
+        error?: AppError
     }
 }

@@ -6,7 +6,8 @@
         "title": "Email",
         "errors": {
             "TOO_LONG": "Email length is too long.",
-            "INVALID": "Email is invalid."
+            "INVALID": "Email is invalid.",
+            "DUPLICATE": "This email can't be used to create a new account. Please try another email."
         }
     },
     "password": {

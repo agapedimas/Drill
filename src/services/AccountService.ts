@@ -103,6 +103,6 @@ export default class AccountService {
         const existingEmailAccount = await this.findByEmail(email);
 
         if (existingEmailAccount !== null && existingEmailAccount.email !== account?.email)
-            throw new AppError(409, "ACCOUNT_EMAIL_ALREADY_EXISTS");
+            throw new AppError(409, "ACCOUNT_EMAIL_ALREADY_EXISTS", "account.email.errors.DUPLICATE");
     }
 }
