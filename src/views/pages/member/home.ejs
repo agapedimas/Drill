@@ -24,8 +24,8 @@
 </div>
 
 <div class="content">
-    <% if (data.account) { %> 
-        <img id="profilePictureImage" ad-goto="/settings" src="/pp/<%= data.account?.id %> %>" referrerpolicy="no-referrer" alt="Profile Picture"/>
+    <% if (data.account && data.account.role === "member") { %> 
+        <img id="profilePictureImage" ad-goto="/settings" src="/pp/<%= data.account.id %> %>" referrerpolicy="no-referrer" alt="Profile Picture"/>
     <% } else { %>
         <img id="profilePictureImage" ad-goto="/signin" src="/pp/default" alt="Profile Picture"/>
     <% } %>

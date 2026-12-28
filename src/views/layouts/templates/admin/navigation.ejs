@@ -1,17 +1,23 @@
 <section class="desktop">
-	<div class="navigation">
-		<a ad-goto="/admin/home">
-			<span class='icon'>&#xfe8a;</span>
-			<span><%= language('home.title') %></span>
-		</a>
-	</div> 
+    <div class="navigation">
+        <a ad-goto="/admin/home">
+            <span class='icon'>&#xfe8a;</span>
+            <span><%= language('home.title') %></span>
+        </a>
+    </div> 
+    <div class="footer">
+        <a ad-goto="/admin/settings">
+            <img class="icon" src="/pp/<%= data.account.id %>" referrerpolicy="no-referrer" alt="Profile Picture"/>
+            <span><%= data.account.name %></span>
+        </a>
+    </div>
 </section>
 
 <section class="mobile">
-	<span class="navigation">	
-		<a ad-goto="/admin/home">
-			<span class='icon'>&#xfe8b;</span>
-			<span><%= language('home.title') %></span>
-		</a>
-	</span> 
+    <span class="navigation">	
+        <a ad-goto="/admin/home">
+            <span class='icon'>&#xfe8b;</span>
+            <span><%= language('home.title') %></span>
+        </a>
+    </span> 
 </section>
