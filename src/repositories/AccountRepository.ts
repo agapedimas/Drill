@@ -19,7 +19,7 @@ export default class AccountRepository {
 
     public async findAll(): Promise<Account[]> {
         const queryResult = await this.database.doQuery(`
-            SELECT * FROM account_view
+            SELECT * FROM view_account
             `);
         const rows = queryResult.rows ?? [];
         return rows.map(row => new Account(row));
@@ -28,7 +28,7 @@ export default class AccountRepository {
     public async findByAccountId(accountId: string): Promise<Account | null> {
         const queryResult = await this.database.doQuery(`
             SELECT *
-            FROM account_view
+            FROM view_account
             WHERE id = ?
             LIMIT 1
             `, [accountId]);
@@ -39,7 +39,7 @@ export default class AccountRepository {
     public async findByGoogleId(googleId: string): Promise<Account | null> {
         const queryResult = await this.database.doQuery(`
             SELECT *
-            FROM account_view
+            FROM view_account
             WHERE google_id = ?
             LIMIT 1
             `, [googleId]);
@@ -50,7 +50,7 @@ export default class AccountRepository {
     public async findByEmail(email: string): Promise<Account | null> {
         const queryResult = await this.database.doQuery(`
             SELECT *
-            FROM account_view
+            FROM view_account
             WHERE email = ?
             LIMIT 1
             `, [email]);
@@ -65,7 +65,7 @@ export default class AccountRepository {
     public async getPictureUrl(accountId: string): Promise<string | null> {
         const queryResult = await this.database.doQuery(`
             SELECT picture_url
-            FROM account_view
+            FROM view_account
             WHERE id = ?
             LIMIT 1
             `, [accountId]);
@@ -127,7 +127,7 @@ export default class AccountRepository {
     public async getRole(accountId: string): Promise<AccountRole | null> {
         const queryResult = await this.database.doQuery(`
             SELECT role
-            FROM account_view
+            FROM view_account
             WHERE id = ?
             LIMIT 1
             `, [accountId]);

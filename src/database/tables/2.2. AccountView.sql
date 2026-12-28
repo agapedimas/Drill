@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW account_view AS
+CREATE OR REPLACE VIEW view_account AS
 SELECT
     account.id,
     google_id, 
