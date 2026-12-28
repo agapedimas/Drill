@@ -1,9 +1,16 @@
-export default interface Course {
-    id: string;
-    name: string;
-    alias: string;
-    description: string;
-    semester: number;
-    sks: number;
-    bannerId: number;
+import BaseModel from "./BaseModel.ts";
+
+export default class Course extends BaseModel {
+    public id!: string;
+    public name!: string;
+    public alias!: string;
+    public description!: string;
+    public semester!: number;
+    public sks!: number;
+    public bannerId!: number;
+
+    constructor(data: Record<string, unknown>) {
+        super();
+        this.initialize(data);
+    }
 }

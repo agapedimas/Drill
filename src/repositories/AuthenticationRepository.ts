@@ -1,6 +1,6 @@
 import type Database from "../Database.ts";
 import type Account from "../models/Account.ts";
-import type Authentication from "../models/Authentication.ts";
+import Authentication from "../models/Authentication.ts";
 
 export default class AuthenticationRepository {
     private database: Database;
@@ -42,19 +42,10 @@ export default class AuthenticationRepository {
             WHERE id = ?
             LIMIT 1
         `, [authenticationId]);
-        const data = queryResult.rows?.[0] ?? null;
-        return data as Authentication;
-    }
-
-    public async findByAuthenticationIdAndRoles(authenticationId: number, roles: Account["role"][]): Promise<Authentication | null> {
-        throw new Error("Not implemented yet.");
-
-        const queryResult = await this.database.doQuery(`
-            SELECT * FROM authentication
-            WHERE id = ?
-            LIMIT 1
-        `, [authenticationId]);
-        const data = queryResult.rows?.[0] ?? null;
-        return data as Authentication;
+        const data = queryResult.rows?.[0];
+        if (data)
+            return new Authentication(data);
+        else
+            return null;
     }
 }
