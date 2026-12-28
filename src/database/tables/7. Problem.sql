@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS problem
         id INT UNSIGNED
             NOT NULL
             AUTO_INCREMENT,
-        question TEXT 
+        question MEDIUMTEXT 
             CHARACTER SET utf8mb4 COLLATE utf8mb4_bin 
             NOT NULL,
         year INT 
