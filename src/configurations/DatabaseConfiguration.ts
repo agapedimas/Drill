@@ -8,5 +8,6 @@ export default {
     user: process.env.SQL_USERNAME ?? "",
     password: process.env.SQL_PASSWORD ?? "",
     database: process.env.SQL_DATABASE ?? "",
-    charset: "utf8mb4"
+    charset: "utf8mb4",
+    allowPublicKeyRetrieval: true
 }

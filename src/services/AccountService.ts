@@ -39,15 +39,26 @@ export default class AccountService {
         name: string,
         pictureUrl: string | null,
         role: AccountRole
-    ): Promise<string | null> {
+    ): Promise<string> {
         const accountId = HashUtil.generateUniqueId(email + name);
         email = email.trim();
         name = name.trim();
+        if (pictureUrl)
+            // Set picture size to 512 px
+            pictureUrl = pictureUrl.replace(/=s\d+(-c)?$/, "=s512-c");
 
         const time: number = Date.now();
 
         await this.checkDuplicates(email);
-        return await this.accountRepository.add(accountId, googleId, email, name, pictureUrl, time, role);
+
+        try {
+            await this.accountRepository.add(accountId, googleId, email, name, pictureUrl, time, role);
+            return accountId;
+        }
+        catch(error) {
+            console.error(error);
+            throw new AppError(500, "ACCOUNT_CREATE_FAILED");
+        }
     }
 
     /**
@@ -60,7 +71,7 @@ export default class AccountService {
         email?: string,
         name?: string,
         pictureUrl?: string | null,
-    ): Promise<boolean> {
+    ): Promise<void> {
         if (email) {
             email = email.trim();
             await this.checkDuplicates(email, accountId);
@@ -69,13 +80,30 @@ export default class AccountService {
         if (name) 
             name = name.trim();
 
+        if (pictureUrl)
+            // Set picture size to 512 px
+            pictureUrl = pictureUrl.replace(/=s\d+(-c)?$/, "=s512-c");
+
         await this.checkExistence(accountId);
-        return await this.accountRepository.update(accountId, googleId, email, name, pictureUrl);
+
+        try {
+            await this.accountRepository.update(accountId, googleId, email, name, pictureUrl);
+        }
+        catch(error) {
+            console.error(error);
+            throw new AppError(500, "ACCOUNT_UPDATE_FAILED");
+        }
     }
 
-    public async remove(accountId: string): Promise<boolean> {
+    public async remove(accountId: string): Promise<void> {
         await this.checkExistence(accountId);
-        return await this.accountRepository.remove(accountId);
+        try {
+            await this.accountRepository.remove(accountId);
+        }
+        catch(error) {
+            console.error(error);
+            throw new AppError(500, "ACCOUNT_DELETE_FAILED");
+        }
     }
 
     public async getRole(accountId: string): Promise<AccountRole | null> {

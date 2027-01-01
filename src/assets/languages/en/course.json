@@ -1,0 +1,14 @@
+{
+    "title": "Courses",
+    "id": {
+        "title": "ID"
+    },
+    "Name": {
+        "title": "Name",
+        "errors": {
+            "INVALID": "Name should only contains alphabetics.",
+            "TOO_LONG": "Name max length is 255 characters.",
+            "TOO_SHORT": "Name minimum length is 3 characters."
+        }
+    }
+}

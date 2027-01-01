@@ -13,6 +13,7 @@ export default {
     host: {
         app: "https://drill.agapedimas.com",
         assets: "https://assets.agapedimas.com"
+        // assets: "http://aga.pe:1202"
     },
 
     path: {

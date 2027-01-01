@@ -66,19 +66,13 @@ export default class AuthenticationController extends Bindable {
                     googleAccount.pictureUrl ?? null);
 
                 const authenticationId = await this.authenticationService.add(account!.id, request.ip);
-                
-                if (authenticationId) {
-                    request.session.authenticationId = String(authenticationId);
-                    request.session.accountId = String(account.id);
-                    // If success, redirect to home page
-                    if (account.role == "admin")
-                        return response.redirect("/admin");
-                    else
-                        return response.redirect("/");
-                }
-                else {
-                    throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
-                }
+                request.session.authenticationId = String(authenticationId);
+                request.session.accountId = String(account.id);
+                // Redirect to home page
+                if (account.role == "admin")
+                    return response.redirect("/admin");
+                else
+                    return response.redirect("/");
             }
             // Sign up
             else {
@@ -90,18 +84,12 @@ export default class AuthenticationController extends Bindable {
                     "member");
 
                 if (newAccountId) {
-                    // If success, sign them in
+                    // Sign them in
                     const authenticationId = await this.authenticationService.add(newAccountId, request.ip);
-                    
-                    if (authenticationId) {
-                        request.session.authenticationId = String(authenticationId);
-                        request.session.accountId = String(newAccountId);
-                        // If success, redirect to home page
-                        return response.redirect("/");
-                    }
-                    else {
-                        throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
-                    }
+                    request.session.authenticationId = String(authenticationId);
+                    request.session.accountId = String(newAccountId);
+                    // Redirect to home page
+                    return response.redirect("/");
                 }
                 else {
                     throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");

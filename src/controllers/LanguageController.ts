@@ -12,10 +12,10 @@ export default class LanguageController extends Bindable {
         request: Request<{ languageId: string }>,
         response: Response,
         next: NextFunction
-    ): Response {
+    ): void {
         if (LanguageUtil.SUPPORTED_LANGUAGES.includes(request.params.languageId)) {
             request.session.languageId = request.params.languageId;
-            return ResponseUtil.sendApiResponse(res);
+            return ResponseUtil.sendApiResponse(response);
         }
         else {
             return ResponseUtil.sendApiResponse(response, 404, "Language is not available.");

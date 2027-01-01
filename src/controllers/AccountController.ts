@@ -1,9 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
-import FileUpload from "express-fileupload";
 import ResponseUtil from "../utils/ResponseUtil.ts";
 
 import type AccountService from "../services/AccountService.ts";
-import AppError from "../commons/AppError.ts";
 import Bindable from "../commons/Bindable.ts";
 
 export default class AccountController extends Bindable {

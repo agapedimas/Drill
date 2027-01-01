@@ -1,4 +1,5 @@
-import type AuthenticationRepository from "../repositories/AuthenticationRepository";
+import AppError from "../commons/AppError.ts";
+import type AuthenticationRepository from "../repositories/AuthenticationRepository.ts";
 
 export default class AuthenticationService {
     private authenticationRepository: AuthenticationRepository
@@ -7,19 +8,36 @@ export default class AuthenticationService {
         this.authenticationRepository = authenticationRepository;
     }
 
-    public async add(accountId: string, ipAddress?: string): Promise<number | null> {
+    public async add(accountId: string, ipAddress?: string): Promise<number> {
         const time: number = Date.now();
-        return await this.authenticationRepository.add(accountId, time, ipAddress);
+        try {
+            const authenticationId = await this.authenticationRepository.add(accountId, time, ipAddress);
+            return authenticationId;
+        }
+        catch(error) {
+            console.error(error);
+            throw new AppError(500, "AUTHENTICATION_SIGNIN_FAILED", "authentication.errors.something_went_wrong");
+        }
     }
 
     public async removeByAuthenticationId(authenticationId: number): Promise<void> {
         if (isNaN(authenticationId))
             return;
-        await this.authenticationRepository.removeByAuthenticationId(authenticationId);
+        try { 
+            await this.authenticationRepository.removeByAuthenticationId(authenticationId);
+        }
+        catch(error) {
+            console.error(error);
+        }
     }
 
     public async removeByAccountId(accountId: string): Promise<void> {
-        await this.authenticationRepository.removeByAccountId(accountId);
+        try { 
+            await this.authenticationRepository.removeByAccountId(accountId);
+        }
+        catch(error) {
+            console.error(error);
+        }
     }
 
     public async isSignedIn(authenticationId: number): Promise<boolean> {

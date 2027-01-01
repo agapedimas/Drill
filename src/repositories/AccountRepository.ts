@@ -19,7 +19,8 @@ export default class AccountRepository {
 
     public async findAll(): Promise<Account[]> {
         const queryResult = await this.database.doQuery(`
-            SELECT * FROM view_account
+            SELECT * 
+            FROM view_account
             `);
         const rows = queryResult.rows ?? [];
         return rows.map(row => new Account(row));
@@ -59,7 +60,7 @@ export default class AccountRepository {
     }
 
     public async getDefaultPicture(): Promise<Buffer> {
-        return fs.readFile(this.defaultProfilePictureFilePath);
+        return await fs.readFile(this.defaultProfilePictureFilePath);
     }
 
     public async getPictureUrl(accountId: string): Promise<string | null> {
@@ -82,18 +83,14 @@ export default class AccountRepository {
         pictureUrl: string | null,
         createdAt: number,
         role: string
-    ): Promise<string | null> {
-        const queryResult = await this.database.doQuery(`
+    ): Promise<string> {
+        await this.database.doQuery(`
             INSERT INTO Account
                 (id, google_id, email, name, picture_url, created_at, role_id)
             VALUES
                 (?, ?, ?, ?, ?, ?, (SELECT id FROM Role WHERE name=?))
             `, [accountId, googleId, email, name, pictureUrl, createdAt, role]);
-
-        if (queryResult.isSuccess)
-            return accountId;
-        else
-            return null;
+        return accountId;
     }
 
     public async update(
@@ -102,8 +99,8 @@ export default class AccountRepository {
         email?: string,
         name?: string,
         pictureUrl?: string | null
-    ): Promise<boolean> {
-        const queryResult = await this.database.doQuery(`
+    ): Promise<void> {
+        await this.database.doQuery(`
             UPDATE account
             SET
                 google_id = COALESCE(?, google_id),
@@ -112,16 +109,14 @@ export default class AccountRepository {
                 picture_url = COALESCE(?, picture_url)
             WHERE
                 id = ?
-            `, [googleId ?? null, email ?? null, name ?? null, pictureUrl ?? null, accountId]);
-        return queryResult.isSuccess;
+            `, [googleId, email, name, pictureUrl, accountId]);
     }
 
-    public async remove(accountId: string): Promise<boolean> {
-        const queryResult = await this.database.doQuery(`
+    public async remove(accountId: string): Promise<void> {
+        await this.database.doQuery(`
             DELETE FROM account
             WHERE id = ?
             `, [accountId]);
-        return queryResult.isSuccess;
     }
 
     public async getRole(accountId: string): Promise<AccountRole | null> {

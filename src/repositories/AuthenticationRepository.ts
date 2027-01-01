@@ -10,7 +10,7 @@ export default class AuthenticationRepository {
     }
 
     // Add authentication details and returns authentication ID
-    public async add(accountId: string, time: number, ipAddress?: string): Promise<number | null> {
+    public async add(accountId: string, time: number, ipAddress?: string): Promise<number> {
         const queryResult = await this.database.doQuery(`
                 REPLACE INTO 
                     authentication (account_id, ip_address, time)
@@ -18,7 +18,7 @@ export default class AuthenticationRepository {
                     (?,?,?)
             `, [accountId, ipAddress ?? null, time]
         );
-        return queryResult.insertId;
+        return queryResult.insertId!;
     }
 
     // Remove account from authentication

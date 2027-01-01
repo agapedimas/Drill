@@ -45,35 +45,29 @@ export default class Database {
                     .filter((o) => o != "");
 
             for (const query of queries) {
-                const result = await this.doQuery(query);
-                if (result.isSuccess == false)
+                try {
+                    await this.doQuery(query);
+                }
+                catch (error) {
+                    console.error(error);
                     break;
+                }
             }
         }
     }
 
     public async doQuery(
         query: string, 
-        values: Array<string | number | null | Buffer> = []
+        values: mysql.QueryValues = []
     ): Promise<QueryResult> {
-        return new Promise<QueryResult>((resolve) => {
+        return new Promise<QueryResult>((resolve, reject) => {
             this.pool.query(query, values, function (error, results) {
                 if (error) {
-                    console.error(error);
-
-                    return resolve({
-                        isSuccess: false,
-                        rows: null,
-                        affectedRows: null,
-                        fieldCount: null,
-                        insertId: null,
-                        message: error.message
-                    });
+                    return reject(error);
                 }
                 if (results.constructor.name === "Array") {
                     // SELECT
                     return resolve({
-                        isSuccess: true,
                         rows: results as mysql.RowDataPacket[],
                         affectedRows: null,
                         fieldCount: null,
@@ -85,7 +79,6 @@ export default class Database {
                     // INSERT, UPDATE, DELETE
                     const summary = results as mysql.ResultSetHeader;
                     return resolve({
-                        isSuccess: true,
                         rows: null,
                         affectedRows: summary.affectedRows,
                         fieldCount: summary.fieldCount,
@@ -99,7 +92,6 @@ export default class Database {
 }
 
 interface QueryResult {
-    isSuccess: boolean,
     rows: mysql.RowDataPacket[] | null,
     affectedRows: number | null,
     fieldCount: number | null,
