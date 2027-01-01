@@ -30,34 +30,35 @@ export default class CourseController extends Bindable {
         return ResponseUtil.sendApiResponse(response, 200, null, { course });
     }
 
+    public async getDefaultBanner(
+        request: Request, 
+        response: Response
+    ): Promise<void> {
+        const buffer = await this.courseService.getDefaultBanner();
+        // Set cache of default banner to 1 year
+        response.header("Cache-Control", "public, max-age=31536000");
+        response.header("Content-Type", "image/png");
+        return ResponseUtil.sendBufferResponse(response, buffer);
+    }
+
     public async getBanner(
         request: Request<{ courseId: string, bannerId: number }>, 
         response: Response
     ): Promise<void> {
         const { courseId, bannerId } = request.params;
+        const savedBannerId = await this.courseService.getBannerId(courseId);
+        const buffer = await this.courseService.getBanner(courseId);
 
-        if (courseId == "default") {
-            const buffer = await this.courseService.getDefaultBanner();
-            // Set cache of default banner to 1 year
-            response.header("Cache-Control", "public, max-age=31536000");
-            response.header("Content-Type", "image/png");
+        if (bannerId === savedBannerId && buffer) {
+            // Set cache of banner to 1 day
+            response.header("Cache-Control", "public, max-age=86400");
             return ResponseUtil.sendBufferResponse(response, buffer);
         }
         else {
-            const savedBannerId = await this.courseService.getBannerId(courseId);
-            const buffer = await this.courseService.getBanner(courseId);
-
-            if (bannerId === savedBannerId && buffer) {
-                // Set cache of banner to 1 day
-                response.header("Cache-Control", "public, max-age=86400");
-                return ResponseUtil.sendBufferResponse(response, buffer);
-            }
-            else {
-                // Redirect to default banner if not available
-                // and set cache of default banner to 5 minutes
-                response.header("Cache-Control", "public, max-age=300");
-                return response.status(307).redirect("/banner/default");
-            }
+            // Redirect to default banner if not available
+            // and set cache of default banner to 5 minutes
+            response.header("Cache-Control", "public, max-age=300");
+            return response.status(307).redirect("/banner/default");
         }
     }
 

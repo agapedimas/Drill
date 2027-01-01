@@ -1,0 +1,13 @@
+<% 
+    data.page.stylesheets.add("/css/components/course-list.css");
+    data.page.scripts.add("/js/components/course-list.js");
+%>
+
+<div class="progressring"></div>
+<div class="sections course loading" id="<%= component.id %>Sections"></div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        refreshCourses("<%= component.id %>");
+    })
+</script>

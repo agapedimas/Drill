@@ -1,8 +1,17 @@
-<% data.page.title = language("course.title") %>
+<% 
+    data.page.title = language("course.title");
+    courseList = include("/components/course-list", { 
+        component: {
+            id: "courses",
+            isEditingAllowed: false
+        } 
+    });
+%>
 
 <div class="header">
     <div class="title"><%= data.page.title %></div>
 </div>
 
 <div class="content">
+    <%- courseList %>
 </div>

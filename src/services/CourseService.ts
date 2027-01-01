@@ -16,7 +16,6 @@ export default class CourseService {
 
     public async findByCourseId(courseId: string): Promise<Course | null> {
         courseId = courseId.trim();
-        await this.checkExistence(courseId);
         return await this.courseRepository.findByCourseId(courseId);
     }
 

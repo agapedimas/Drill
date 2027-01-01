@@ -153,6 +153,9 @@ export default class Router {
     private initializeLayouts(): void {
         this.app.set("view engine", "ejs");
         this.app.set("views", path.join(process.cwd(), "src/views"));
+        this.app.set("view options", {
+            root: path.join(process.cwd(), "src/views")
+        });
         this.app.use(layouts);
         this.app.set("layout", "layouts/main");
     }

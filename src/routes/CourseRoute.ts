@@ -38,6 +38,9 @@ export default class CourseRoute {
             courseController.remove);
 
         // Banners
+        router.getMapping("/banner/default", 
+            courseController.getDefaultBanner);
+
         router.getMapping("/banner/:courseId/:bannerId", 
             courseController.getBanner);
 

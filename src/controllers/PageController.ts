@@ -40,7 +40,10 @@ export default class PageController extends Bindable {
                 layout: "layouts/" + layoutName,
                 data: {
                     ...response.locals, 
-                    page: {}
+                    page: {
+                        stylesheets: new Set(),
+                        scripts: new Set()
+                    }
                 },
                 app: AppConfiguration,
                 language: getLanguageString,
