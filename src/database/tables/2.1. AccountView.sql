@@ -10,4 +10,6 @@ SELECT
 FROM
     account
 JOIN
-    role ON role.id = account.role_id;
+    role ON role.id = account.role_id
+ORDER BY
+    account.name ASC;

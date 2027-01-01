@@ -7,11 +7,11 @@ CREATE TABLE IF NOT EXISTS course
             CHARACTER SET ascii COLLATE ascii_bin 
             NOT NULL,
         alias VARCHAR(16) 
-            CHARACTER SET ascii COLLATE ascii_bin 
-            NOT NULL,
+            CHARACTER SET ascii COLLATE ascii_bin
+            NULL,
         description VARCHAR(1000) 
-            CHARACTER SET utf8mb4 COLLATE utf8mb4_bin 
-            NOT NULL,
+            CHARACTER SET utf8mb4 COLLATE utf8mb4_bin
+            NULL,
         semester INT
             NOT NULL,
         sks INT

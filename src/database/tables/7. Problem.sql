@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS problem
             NOT NULL,
         time_added BIGINT
             NOT NULL,
-        last_edited BIGINT,
+        last_edited BIGINT
+            NULL,
         course_id VARCHAR(16)
             CHARACTER SET ascii COLLATE ascii_bin
             NOT NULL,

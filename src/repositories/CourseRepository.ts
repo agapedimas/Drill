@@ -8,6 +8,7 @@ import Course from "../models/Course.ts";
 export default class CourseRepository {
     private readonly moduleDirectory = path.dirname(fileURLToPath(import.meta.url));
     private readonly bannerFolderPath = path.resolve(this.moduleDirectory, "../../data/banner");
+    private readonly defaultBannerFilePath = path.resolve(this.moduleDirectory, "../assets/blank.png");
     
     private database: Database;
 
@@ -18,7 +19,7 @@ export default class CourseRepository {
     public async findAll(): Promise<Course[]> {
         const queryResult = await this.database.doQuery(`
             SELECT * 
-            FROM course
+            FROM view_course
             `);
         const rows = queryResult.rows ?? [];
         return rows.map(row => new Course(row));
@@ -27,7 +28,7 @@ export default class CourseRepository {
     public async findByCourseId(courseId: string): Promise<Course | null> {
         const queryResult = await this.database.doQuery(`
             SELECT *
-            FROM course
+            FROM view_course
             WHERE id = ?
             LIMIT 1
             `, [courseId]);
@@ -57,13 +58,24 @@ export default class CourseRepository {
         return queryResult.insertId!;
     }
 
+    public async getDefaultBanner(): Promise<Buffer> {
+        return await fs.readFile(this.defaultBannerFilePath);
+    }
+
     public async getBanner(courseId: string): Promise<Buffer | null> {
         const bannerFilePath = path.join(this.bannerFolderPath, courseId);
+
         try {
             return await fs.readFile(bannerFilePath);
         }
         catch (error) {
-            throw error;
+            // Return null if banner file is not found
+            if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+                return null;
+            }
+            else {
+                throw error;
+            }
         }
     }
 
@@ -96,33 +108,35 @@ export default class CourseRepository {
     }
 
     public async add(
-        id: string,
+        courseId: string,
         name: string,
-        alias: string,
-        description: string,
+        alias: string | null,
+        description: string | null,
         semester: number,
         sks: number
-    ): Promise<string | null> {
+    ): Promise<string> {
         await this.database.doQuery(`
             INSERT INTO course
                 (id, name, alias, description, semester, sks)
             VALUES
                 (?, ?, ?, ?, ?, ?)
-            `, [id, name, alias, description, semester, sks]);
-        return id;
+            `, [courseId, name, alias, description, semester, sks]);
+        return courseId;
     }
 
     public async update(
         courseId: string,
+        newCourseId?: string,
         name?: string,
-        alias?: string,
-        description?: string,
+        alias?: string | null,
+        description?: string | null,
         semester?: number,
         sks?: number
     ): Promise<void> {
         await this.database.doQuery(`
             UPDATE account
             SET
+                id = COALESCE(?, id),
                 name = COALESCE(?, name),
                 alias = COALESCE(?, alias),
                 description = COALESCE(?, description),
@@ -130,7 +144,7 @@ export default class CourseRepository {
                 sks = COALESCE(?, sks)
             WHERE
                 id = ?
-            `, [name, alias, description, semester, sks, courseId]);
+            `, [newCourseId, name, alias, description, semester, sks, courseId]);
     }
 
     public async remove(courseId: string): Promise<void> {

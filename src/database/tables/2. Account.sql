@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS account
         role_id INT
             NOT NULL,
         picture_url VARCHAR(2048) 
-            CHARACTER SET ascii COLLATE ascii_bin,
+            CHARACTER SET ascii COLLATE ascii_bin
+            NULL,
 
         PRIMARY KEY (id),
         UNIQUE KEY email (email),

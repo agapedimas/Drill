@@ -66,6 +66,53 @@ function checkEntityNameValidity(
 }
 
 /**
+ * Check if id is valid.
+ * Only letters and dashes are allowed with string length between 3 to 255 characters by default.
+ * @param id
+ * @param minimumLength
+ * @param maximumLength
+ */
+function checkIdValidity(
+    id: string, 
+    minimumLength: number = 3, 
+    maximumLength: number = 255
+): "OK" | "TOO_SHORT" | "TOO_LONG" | "INVALID" {
+    if (typeof id !== "string")
+        return "INVALID";
+
+    if (id.length < minimumLength)
+        return "TOO_SHORT";
+
+    if (id.length > maximumLength)
+        return "TOO_LONG";
+
+    const regex = /^[a-zA-Z-]+$/;
+    if (regex.test(id) == false)
+        return "INVALID";
+
+    return "OK";
+}
+
+/**
+ * Check if description is valid.
+ * Only allows string length up to 1000 characters by default.
+ * @param id
+ * @param maximumLength
+ */
+function checkDescriptionValidity(
+    id: string, 
+    maximumLength: number = 1000
+): "OK" | "TOO_LONG" | "INVALID" {
+    if (typeof id !== "string")
+        return "INVALID";
+
+    if (id.length > maximumLength)
+        return "TOO_LONG";
+
+    return "OK";
+}
+
+/**
  * Check if phone number is valid.
  * Length between 3 to 16 digits by default.
  */
@@ -188,6 +235,8 @@ export default {
     areFieldsEmpty,
     checkEmailValidity,
     checkEntityNameValidity,
+    checkIdValidity,
+    checkDescriptionValidity,
     checkPhoneNumberValidity,
     checkNikValidity,
     checkPasswordValidity,

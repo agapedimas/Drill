@@ -1,6 +1,5 @@
 import AppError from "../commons/AppError.ts";
 import HashUtil from "../utils/HashUtil.ts";
-import ImageUtil from "../utils/ImageUtil.ts";
 
 import type Account from "../models/Account.ts";
 import type { AccountRole } from "../models/Account.ts";

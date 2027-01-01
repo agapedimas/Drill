@@ -42,6 +42,12 @@ import NotFoundHandler from "./middlewares/handlers/NotFoundHandler.ts";
 
 import GoogleAuthenticationService from "./services/GoogleAuthenticationService.ts";
 
+import CourseRepository from "./repositories/CourseRepository.ts";
+import CourseService from "./services/CourseService.ts";
+import CourseController from "./controllers/CourseController.ts";
+import CourseMiddleware from "./middlewares/CourseMiddleware.ts";
+import CourseRoute from "./routes/CourseRoute.ts";
+
 
 export default class Router {
     private readonly database: Database;
@@ -205,10 +211,19 @@ export default class Router {
             authenticationMiddleware,
             accountMiddleware);
 
+        const courseRepository = new CourseRepository(this.database);
+        const courseService = new CourseService(courseRepository);
+        const courseController = new CourseController(courseService);
+        const courseMiddleware = new CourseMiddleware(courseService);
+
+        new CourseRoute(
+            this, pageController, 
+            accountMiddleware, authorizationMiddleware,
+            courseController, courseMiddleware);
+
         new MainRoute(
             this, pageController, 
-            accountMiddleware, 
-            authorizationMiddleware);
+            accountMiddleware, authorizationMiddleware);
 
         const notFoundHandler = new NotFoundHandler();
         const errorHandler = new ErrorHandler(pageController);
