@@ -33,7 +33,7 @@ export default class ErrorHandler extends Bindable {
             let message: string | null = null;
             
             if (messageDictionary)
-                message = LanguageUtil.getString(languageId!, messageDictionary);
+                message = LanguageUtil.getTranslation(languageId!, messageDictionary);
 
             ResponseUtil.sendApiResponse(response, statusCode, message, { errorCode: errorCode });
         }

@@ -1,6 +1,6 @@
 <% 
-    data.page.title = language('authentication.signin.title');
-    data.page.name = language('authentication.signin.title');
+    data.page.title = translation('authentication.signin.title');
+    data.page.name = translation('authentication.signin.title');
     data.page.description = null;
     data.page.keywords = null;
     data.page.thumbnail = null;
@@ -9,14 +9,14 @@
 <div class="panel" theme="light" accent="red">
     <img src="<%= app.path.logo_wordmark %>" ad-goto="/"/>
     <div class="title"><%= app.name %></div>
-    <div class="subtitle"><%= language('authentication.signin.description') %></div>
+    <div class="subtitle"><%= translation('authentication.signin.description') %></div>
     <div class="actions">
         <% if (data.error) { %>
-            <span class="error"><%= data.error.messageDictionary ? language(data.error.messageDictionary) : language("authentication.errors.something_went_wrong") %></span>
+            <span class="error"><%= data.error.messageDictionary ? translation(data.error.messageDictionary) : translation("authentication.errors.something_went_wrong") %></span>
         <% } %>
         <button ad-goto="/signin/google">
             <img src="/assets/logo_google.webp"/>
-            <span><%= language('authentication.signin.with_google.title') %></span>
+            <span><%= translation('authentication.signin.with_google.title') %></span>
         </button>
     </div>
 </div>

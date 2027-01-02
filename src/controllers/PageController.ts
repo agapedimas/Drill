@@ -21,8 +21,8 @@ export default class PageController extends Bindable {
         const languageId = request.session.languageId;
         
         // Helpers for EJS files
-        function getLanguageString(key: string): string {
-            return LanguageUtil.getString(languageId!, key) || key;
+        function getTranslation(key: string): string {
+            return LanguageUtil.getTranslation(languageId!, key) || key;
         }
         // Allows strings to be formatted on .ejs files
         String.prototype.format = function(...values): string {
@@ -42,11 +42,12 @@ export default class PageController extends Bindable {
                     ...response.locals, 
                     page: {
                         stylesheets: new Set(),
-                        scripts: new Set()
+                        scripts: new Set(),
+                        translations: new Set()
                     }
                 },
                 app: AppConfiguration,
-                language: getLanguageString,
+                translation: getTranslation,
                 pageType: pageType
             }
         )

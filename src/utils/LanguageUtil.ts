@@ -33,7 +33,7 @@ function getDictionary(languageId: string, key: string): Dictionary | null {
     return indexedDictionary[languageId][key];
 }
 
-function getString(languageId: string, accessor: string): string | null {
+function getTranslation(languageId: string, accessor: string): string | null {
     const key = accessor.substring(0, accessor.indexOf("."));
     accessor = accessor.substring(accessor.indexOf(".") + 1);
 
@@ -60,5 +60,5 @@ function getString(languageId: string, accessor: string): string | null {
 
 export default {
     SUPPORTED_LANGUAGES,
-    getString
+    getTranslation
 };

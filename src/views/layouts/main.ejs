@@ -28,6 +28,23 @@
                 <script type="module" src="<%= script %>"></script> 
             <% } %>
         <% } %>
+        
+        <% if (data.page.translations) { %>
+            <script id="translations" type="application/json">
+                <%- JSON.stringify(
+                    Object.fromEntries(
+                        [...(data.page.translations ?? [])].map(key => [
+                            key,
+                            translation(key)
+                        ])
+                    )
+                ).replace(/</g, "\\u003c") %>
+            </script>
+            <script>
+                const translationElement = document.getElementById("translations");
+                window.translations = JSON.parse(translationElement?.textContent);
+            </script>
+        <% } %>
     </head>
     <body>
         <script src="/js/utils/popover-forms.js"></script>

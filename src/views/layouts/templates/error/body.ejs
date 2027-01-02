@@ -7,19 +7,19 @@
 
             <%  if (data.error.actions.includes("back")) {  %>
                 <button onclick="action.back()">
-                    <%= language('general.back') %>
+                    <%= translation('general.back') %>
                 </button>
             <%  }  %>
 
             <%  if (data.error.actions.includes("home")) {  %>
                 <button onclick="action.homepage()">
-                    <%= language('general.homepage') %>
+                    <%= translation('general.homepage') %>
                 </button>
             <%  }  %>
 
             <%  if (data.error.actions.includes("refresh")) {  %>
                 <button class="accent" onclick="action.refresh()">
-                    <%= language('general.refresh') %>
+                    <%= translation('general.refresh') %>
                 </button>
             <%  }  %>
         </div>

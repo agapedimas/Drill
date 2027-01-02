@@ -1,5 +1,5 @@
 <% 
-    data.page.title = language('settings.title');
+    data.page.title = translation('settings.title');
 %>
 
 <style>
@@ -161,9 +161,9 @@
 </style>
 
 <div class="header">
-    <div class="title"><%= language('settings.title') %></div>
+    <div class="title"><%= translation('settings.title') %></div>
     <div class="buttons">
-        <button class="back" ad-goto="/home"><%= language('home.title') %></button>
+        <button class="back" ad-goto="/home"><%= translation('home.title') %></button>
     </div>
 </div>
 
@@ -174,51 +174,51 @@
                 <div class="progressring"></div>
                 <img id="profilePictureImage" src="/pp/<%= data.account.id %>" referrerpolicy="no-referrer" alt="Profile Picture"/>
             </div>
-            <button class="plain"><%= language('general.edit') %></button>
+            <button class="plain"><%= translation('general.edit') %></button>
         </div>
         <div class="details">
             <div class="name"><%= data.account.name %></div>
             <div class="description"><%= data.account.email %></div>
-            <button id="signOutButton" class="critical plain"><%= language('authentication.signout.title') %></button>
+            <button id="signOutButton" class="critical plain"><%= translation('authentication.signout.title') %></button>
         </div>
     </div> 
-    <div class="list" ad-header="<%= language('settings.appearance.title') %>">
+    <div class="list" ad-header="<%= translation('settings.appearance.title') %>">
         <div class="stack">
-            <span><%= language('settings.theme.title') %></span>
+            <span><%= translation('settings.theme.title') %></span>
             <select class="plain" name="theme" id="themeSelect">
-                <option value="system"><%= language('settings.theme.states.system') %></option>
-                <option value="light"><%= language('settings.theme.states.light') %></option>
-                <option value="dark"><%= language('settings.theme.states.dark') %></option>
+                <option value="system"><%= translation('settings.theme.states.system') %></option>
+                <option value="light"><%= translation('settings.theme.states.light') %></option>
+                <option value="dark"><%= translation('settings.theme.states.dark') %></option>
             </select>
         </div>
         <div class="stack">
-            <span><%= language('settings.accent.title') %></span>
+            <span><%= translation('settings.accent.title') %></span>
             <div id="accentColorsGrid">
-                <div class="color" data-value="red" ad-tooltip="<%= language('settings.accent.colors.red') %>"></div>
-                <div class="color" data-value="yellow" ad-tooltip="<%= language('settings.accent.colors.yellow') %>"></div>
-                <div class="color" data-value="green" ad-tooltip="<%= language('settings.accent.colors.green') %>"></div>
-                <div class="color" data-value="cyan" ad-tooltip="<%= language('settings.accent.colors.cyan') %>"></div>
-                <div class="color" data-value="blue" ad-tooltip="<%= language('settings.accent.colors.blue') %>"></div>
-                <div class="color" data-value="indigo" ad-tooltip="<%= language('settings.accent.colors.indigo') %>"></div>
-                <div class="color" data-value="purple" ad-tooltip="<%= language('settings.accent.colors.purple') %>"></div>
+                <div class="color" data-value="red" ad-tooltip="<%= translation('settings.accent.colors.red') %>"></div>
+                <div class="color" data-value="yellow" ad-tooltip="<%= translation('settings.accent.colors.yellow') %>"></div>
+                <div class="color" data-value="green" ad-tooltip="<%= translation('settings.accent.colors.green') %>"></div>
+                <div class="color" data-value="cyan" ad-tooltip="<%= translation('settings.accent.colors.cyan') %>"></div>
+                <div class="color" data-value="blue" ad-tooltip="<%= translation('settings.accent.colors.blue') %>"></div>
+                <div class="color" data-value="indigo" ad-tooltip="<%= translation('settings.accent.colors.indigo') %>"></div>
+                <div class="color" data-value="purple" ad-tooltip="<%= translation('settings.accent.colors.purple') %>"></div>
             </div>
         </div>
     </div>
-    <div class="list" ad-header="<%= language('settings.about.title') %>">
+    <div class="list" ad-header="<%= translation('settings.about.title') %>">
         <div class="stack">
-            <span><%= language('settings.about.repository.title') %></span>
+            <span><%= translation('settings.about.repository.title') %></span>
             <button class="plain" ad-goto="<%= app.repository.url %>" ad-type="newtab">
                 <span><%= app.repository.name %></span>
                 <span class="icon">&#xebad;</span>
             </button>
         </div>
         <div class="stack">
-            <span><%= language('settings.about.version.title') %></span>
+            <span><%= translation('settings.about.version.title') %></span>
             <span><%= app.version %></span>
         </div>
         <div class="stack vertical">
-            <span><%= language('settings.about.copyright.title') %></span>
-            <span>© <%= new Date().getFullYear() %> Agape Dimas. <%= language('settings.about.copyright.detail') %></span>
+            <span><%= translation('settings.about.copyright.title') %></span>
+            <span>© <%= new Date().getFullYear() %> Agape Dimas. <%= translation('settings.about.copyright.detail') %></span>
         </div>
     </div>
 </div>
@@ -272,10 +272,10 @@
             if (files[0].size > 3000000)
                 return Components.Notification.Send({ 
                     Id: "avatar_failed", 
-                    Title: "<%= language('settings.profile_picture.change.errors.title') %>", 
-                    Message: "<%= language('settings.profile_picture.change.errors.TOO_BIG') %>", 
+                    Title: "<%= translation('settings.profile_picture.change.errors.title') %>", 
+                    Message: "<%= translation('settings.profile_picture.change.errors.TOO_BIG') %>", 
                     Icon: "\ufe64", 
-                    Buttons: [{Text: "<%= language('general.ok') %>"}] 
+                    Buttons: [{Text: "<%= translation('general.ok') %>"}] 
                 });
                 
             const form = new FormData();
@@ -300,10 +300,10 @@
                 error: function(result) {
                     Components.Notification.Send({ 
                         Id: "avatar_failed", 
-                        Title: "<%= language('settings.profile_picture.change.errors.title') %>", 
-                        Message: result.responseJSON?.error || "<%= language('settings.profile_picture.change.errors.title') %>".format(result.status), 
+                        Title: "<%= translation('settings.profile_picture.change.errors.title') %>", 
+                        Message: result.responseJSON?.error || "<%= translation('settings.profile_picture.change.errors.title') %>".format(result.status), 
                         Icon: "\ufe64", 
-                        Buttons: [{Text: "<%= language('general.ok') %>"}] 
+                        Buttons: [{Text: "<%= translation('general.ok') %>"}] 
                     });
                     profilePictureImage.parentNode.classList.remove("loading");    
                 }
@@ -315,11 +315,11 @@
 
     signOutButton.onclick = function() {
         Components.ActionSheet.Open({
-            Title: "<%= language('authentication.signout.confirmation.title') %>",
-            Description: "<%= language('authentication.signout.confirmation.description') %>",
+            Title: "<%= translation('authentication.signout.confirmation.title') %>",
+            Description: "<%= translation('authentication.signout.confirmation.description') %>",
             Actions: [
                 { 
-                    Title: "<%= language('authentication.signout.title') %>", Type: "Options.Critical", 
+                    Title: "<%= translation('authentication.signout.title') %>", Type: "Options.Critical", 
                     Action: function() {
                         return new Promise(function() {
                             location.href = "/signout";
@@ -327,7 +327,7 @@
                     }
                 },
                 { 
-                    Title: "<%= language('general.cancel') %>", Type: "Footer"
+                    Title: "<%= translation('general.cancel') %>", Type: "Footer"
                 }
             ]
         });     
