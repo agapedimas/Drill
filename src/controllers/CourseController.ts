@@ -42,14 +42,14 @@ export default class CourseController extends Bindable {
     }
 
     public async getBanner(
-        request: Request<{ courseId: string, bannerId: number }>, 
+        request: Request<{ courseId: string, bannerId: string }>, 
         response: Response
     ): Promise<void> {
         const { courseId, bannerId } = request.params;
         const savedBannerId = await this.courseService.getBannerId(courseId);
         const buffer = await this.courseService.getBanner(courseId);
 
-        if (bannerId === savedBannerId && buffer) {
+        if (Number(bannerId) === savedBannerId && buffer) {
             // Set cache of banner to 1 day
             response.header("Cache-Control", "public, max-age=86400");
             return ResponseUtil.sendBufferResponse(response, buffer);
