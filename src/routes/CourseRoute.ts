@@ -58,5 +58,10 @@ export default class CourseRoute {
             accountMiddleware.assignAccountInfo,
             pageController.sendRenderedPage("course", "member")
         )
+        router.getMapping("/courses/:courseId",
+            accountMiddleware.assignAccountInfo,
+            courseMiddleware.assignCourseInfo,
+            pageController.sendRenderedPage("course-view", "member")
+        )
     }
 }

@@ -3,12 +3,30 @@
     "id": {
         "title": "ID"
     },
-    "Name": {
+    "name": {
         "title": "Name",
         "errors": {
             "INVALID": "Name should only contains alphabetics.",
             "TOO_LONG": "Name max length is 255 characters.",
             "TOO_SHORT": "Name minimum length is 3 characters."
+        }
+    },
+    "alias": {
+        "title": "Alias"
+    },
+    "description": {
+        "title": "Description"
+    },
+    "semester": {
+        "title": "Semester",
+        "with_value": {
+            "title": "Semester {0}"
+        }
+    },
+    "sks": {
+        "title": "Credits",
+        "with_value": {
+            "title": "{0} Credits"
         }
     }
 }

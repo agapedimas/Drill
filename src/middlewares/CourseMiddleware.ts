@@ -105,4 +105,21 @@ export default class CourseMiddleware extends Bindable {
         
         return next();
     }
+
+    public async assignCourseInfo(
+        request: Request<{ courseId: string }>, 
+        response: Response, 
+        next: NextFunction
+    ): Promise<Response | void> {
+        const { courseId } = request.params;
+        const course = await this.courseService.findByCourseId(courseId);
+
+        if (course) {
+            response.locals.course = course;
+            return next();
+        }
+        else {
+            throw new AppError(404, "COURSE_NOT_EXISTS");
+        }
+    }
 }

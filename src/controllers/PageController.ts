@@ -24,6 +24,7 @@ export default class PageController extends Bindable {
         function getTranslation(key: string): string {
             return LanguageUtil.getTranslation(languageId!, key) || key;
         }
+        
         // Allows strings to be formatted on .ejs files
         String.prototype.format = function(...values): string {
             return this.replace(/{(\d+)}/g, function(match: string, index: number): string {

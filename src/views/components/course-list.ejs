@@ -1,13 +1,20 @@
 <% 
     data.page.stylesheets.add("/css/components/course-list.css");
     data.page.scripts.add("/js/components/course-list.js");
+    data.page.translations.add("course.semester.with_value.title");
+
+    if (typeof component === "undefined")
+        throw new Error("Please provide 'component' object variable.");
 %>
 
 <div class="progressring"></div>
 <div class="sections course loading" id="<%= component.id %>Sections"></div>
 
-<script>
+<script type="module">
+    const config = JSON.parse('<%- JSON.stringify(component) %>');
+    const component = new CourseList(config.id, config.isClickableForActions, config.isEditingAllowed); 
+    
     document.addEventListener("DOMContentLoaded", function() {
-        refreshCourses("<%= component.id %>");
+        component.refresh();
     })
 </script>

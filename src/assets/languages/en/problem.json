@@ -1,0 +1,21 @@
+{
+    "title": "Problems",
+    "question": {
+        "title": "Question"
+    },
+    "year": {
+        "title": "Academic Year"
+    },
+    "time_added": {
+        "title": "Time Added"
+    },
+    "last_edited": {
+        "title": "Last Edited",
+        "with_value": {
+            "title": "Last edited {0}"
+        }
+    },
+    "problem_type": {
+        "title": "Problem Type"
+    }
+}

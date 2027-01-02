@@ -1,0 +1,16 @@
+{
+    "title": "Topics",
+    "name": {
+        "title": "Name"
+    },
+    "problem_count": {
+        "title": "Problem Count",
+        "with_value": "{0} problems"
+    },
+    "last_edited": {
+        "title": "Last Edited",
+        "with_value": {
+            "title": "Last edited {0}"
+        }
+    }
+}

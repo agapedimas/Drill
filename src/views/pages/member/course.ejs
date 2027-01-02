@@ -1,11 +1,14 @@
 <% 
     data.page.title = translation("course.title");
-    courseList = include("/components/course-list", { 
-        component: {
-            id: "courses",
-            isEditingAllowed: false
-        } 
-    });
+    courseList = include(
+        "/components/course-list", {
+            component: { 
+                id: "courses", 
+                isEditingAllowed: false, 
+                isClickableForActions: true
+            }
+        }
+    );
 %>
 
 <div class="header">
